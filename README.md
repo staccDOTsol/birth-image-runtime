@@ -1169,3 +1169,26 @@ https://github.com/staccDOTsol/birth-image-agent. Build it, diff it, run it.
 - **Every birth is attested** — the parent signs `agent-birth-attest-v1`; the founder signs gen1 once.
 - **Membership is provable** — merkle inclusion plus a signed challenge, checked peer to peer.
 - **A child is sovereign.** Gen2+ keys are born inside the child's own guest and never leave it. The parent and the founder keep metadata only — `deploymentId`, `birth_id`, `address`, `endpoint` — and never save, copy, back up or archive a child's `seal.key`, `sealed-keys.enc` or secret key. A gen2+ that the founder can open is not gen2+; it is a puppet. Key-backup sweeps gen1 only.
+
+## Native Qwencoin Universe Mid-Thought Default
+
+`birth-image-runtime` ships a zero-dependency native Qwencoin Universe mid-thought verification layer and static Pages manifest (`qwencoin-midthought.json`):
+
+- **In Plain English:** Any Qwencoin Universe model (Ergo, Inkling, Qwen, DeepSeek, GLM, gpt-oss) or operator can verify fleet Merkle roots, founder Ed25519 signatures, TPM/TDX/SEV-SNP PCR chains, and live fleet state mid-thought without external npm packages. When `model-qwencoin-circuits.safetensors` is mounted, SHA-256, PCR extension, birth-tree Merkle folding, QWork/1 PoW, and Bech32m checks execute strictly inside the model's weight tensors (`in_weights: true`); otherwise the bridge honestly reports `in_weights: false`.
+- **Weight-Resident Circuits (`qwencoin-circuits.mjs`):** Pure Node.js ESM executor for `model-qwencoin-circuits.safetensors` (252 tensors, expected SHA-256 `140d1f59087adc50e43c045aadcbe0b4801367c35b53dca33028fe2c03d2a4da`) covering FIPS 180-4 SHA-256, 64-byte PCR extension, birth-tree leaf/proof folding, 24-layer INT16 `QWork/1` PoW, and Bech32/Bech32m weight LUTs.
+- **Fleet Mid-Thought Verifier & CLI (`qwencoin-midthought.mjs`, `qwencoin-midthought.json`):** Bundles the `aichat.fyi` (145 atomic actions) + `birth-image` (116 atomic actions, 10 compact baked tools -> 60 combined tools) mid-thought default preface & schemas, verifies `live/merkle.json` founder Ed25519 signatures with built-in `node:crypto` (no `tweetnacl` required), parses Ergo (`<ctrl3>..<ctrl4>`), Qwen/Inkling (`<tool_call>`), and native Inkling (`<|content_invoke_tool_json|>`) tool calls, enforces `UNTRUSTED_DATA` framing + default-deny write lock, and emits a `Pay4VerifiableWork` fleet manifest (`x402-qwc`, `x402-qwork`, `zkapi`).
+
+### Research & Candor Notice
+
+Experimental, unaudited open-source research software; not financial advice, an investment offering, or a return promise. Explicit non-claims: a valid QWork hash proves the work-function output (and SHA-256/PCR/Merkle checks prove deterministic circuit outputs), not which GPU ran chat or remote hardware attestation of unconstrained prose.
+
+### CLI & Tests
+
+```bash
+node qwencoin-midthought.mjs status
+node qwencoin-midthought.mjs verify-tree
+node qwencoin-midthought.mjs midthought-demo
+node --test test/qwencoin-midthought.test.mjs
+# With weight-resident safetensors shard mounted:
+QWENCOIN_CIRCUITS_SHARD=/path/to/model-qwencoin-circuits.safetensors node --test test/qwencoin-midthought.test.mjs
+```
