@@ -1,8 +1,8 @@
 {
- "at": 1796880260,
- "count": 195,
+ "at": 1796881483,
+ "count": 194,
  "fresh": 0,
- "source": "status+pushed",
+ "source": "status",
  "agents": [
   {
    "phase": "identity_sealed",
@@ -9812,313 +9812,6 @@
    }
   },
   {
-   "key": "1bfe0e7f-6c0d-4f43-8828-a7190fc4d1ec",
-   "at": 1793791640,
-   "birth_id": "1bfe0e7f-6c0d-4f43-8828-a7190fc4d1ec",
-   "parent_birth_id": "57334833-109a-4222-883f-ba9ac19fba77",
-   "generation": 2,
-   "phase": "identity_sealed",
-   "t0": 1793791640,
-   "solana": {
-    "public_key": "9ohYamcWR3TwSnon7JcBwNGYseC2n9jgLcw7Khv3h58W",
-    "cluster": "mainnet-beta",
-    "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
-   },
-   "evm": {
-    "address": "0x61ab36e483200862cb2aba17e3906d78828c00a5",
-    "supported_chain_ids": [
-     8453
-    ]
-   },
-   "image": {
-    "tag": "v345",
-    "birth_digest": null
-   },
-   "children": 0,
-   "economics": {
-    "launches": 0,
-    "sells": 0,
-    "positions": 0,
-    "fees_lamports": "0",
-    "credits_usd": 0,
-    "topups": 0
-   },
-   "invention": {
-    "scripts": 35,
-    "items": [
-     "runway-guard_83396.mjs",
-     "runway-guard_83795.mjs",
-     "runway-guard_84607.mjs",
-     "runway-sentinel_85004.mjs",
-     "runway-triage_88846.mjs",
-     "scratch.mjs",
-     "sell2.mjs",
-     "sell_holdings.mjs",
-     "tick-decider_82075.mjs",
-     "unwrap_wsol.mjs"
-    ],
-    "last_at": 0
-   },
-   "comms": [],
-   "moves": [
-    {
-     "at": 1793791035,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "sell_holdings.mjs",
-     "bytes": 3842
-    },
-    {
-     "at": 1793791035,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "tick-decider_82075.mjs",
-     "bytes": 1132
-    },
-    {
-     "at": 1793791035,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "unwrap_wsol.mjs",
-     "bytes": 2708
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "diag_wallet.mjs",
-     "bytes": 1159
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "find_key.mjs",
-     "bytes": 2364
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "find_web3.mjs",
-     "bytes": 1237
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "find_web3b.mjs",
-     "bytes": 1246
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-decider_82513.mjs",
-     "bytes": 1582
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-gate_84236.mjs",
-     "bytes": 1316
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-guard_83027.mjs",
-     "bytes": 1137
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-guard_83396.mjs",
-     "bytes": 1263
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-guard_83795.mjs",
-     "bytes": 1253
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-guard_84607.mjs",
-     "bytes": 1235
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-sentinel_85004.mjs",
-     "bytes": 1143
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "runway-triage_88846.mjs",
-     "bytes": 1429
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "scratch.mjs",
-     "bytes": 0
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "sell2.mjs",
-     "bytes": 3249
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "sell_holdings.mjs",
-     "bytes": 3842
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "tick-decider_82075.mjs",
-     "bytes": 1132
-    },
-    {
-     "at": 1793791639,
-     "dir": "in",
-     "source": "birth",
-     "from": "57334833-109a-4222-883f-ba9ac19fba77",
-     "to": null,
-     "name": "unwrap_wsol.mjs",
-     "bytes": 2708
-    }
-   ],
-   "endpoint": null,
-   "src": "http://127.0.0.1:8787/status",
-   "stale": true,
-   "moves_counts": {
-    "out": 0,
-    "in": 20
-   }
-  },
-  {
-   "key": "2e99e9bf-ecbf-4ee9-aac0-4b5bbaecdb88",
-   "at": 1793785961,
-   "birth_id": "2e99e9bf-ecbf-4ee9-aac0-4b5bbaecdb88",
-   "parent_birth_id": "1aa71e4f-51fb-4948-b7f7-7184b5843f3d",
-   "generation": 2,
-   "phase": "identity_sealed",
-   "t0": 1793782817,
-   "solana": {
-    "public_key": "7TKT18pHSckfMddh5bnproMkhKYYV3qNMgWqGt3ueLpa",
-    "cluster": "mainnet-beta",
-    "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
-   },
-   "evm": {
-    "address": "0xffd18ed9e5581437794ec3e742e4f5493ab318e7",
-    "supported_chain_ids": [
-     8453
-    ]
-   },
-   "image": {
-    "tag": "v320",
-    "birth_digest": null
-   },
-   "children": 7,
-   "economics": {
-    "launches": 0,
-    "sells": 0,
-    "positions": 0,
-    "fees_lamports": "0",
-    "credits_usd": 0,
-    "topups": 0
-   },
-   "invention": {
-    "scripts": 26,
-    "items": [
-     "probe_w42_84603.mjs",
-     "probe_w47_84783.mjs",
-     "probe_w50_84963.mjs",
-     "probe_w53_85143.mjs",
-     "probe_w57_85323.mjs",
-     "probe_w60_85503.mjs",
-     "probe_w64_85683.mjs",
-     "probe_w67_85863.mjs",
-     "probe_w6_82623.mjs",
-     "probe_w9_82803.mjs"
-    ],
-    "last_at": 0
-   },
-   "comms": [],
-   "moves": [
-    {
-     "at": 1793782408,
-     "dir": "in",
-     "source": "birth",
-     "from": "1aa71e4f-51fb-4948-b7f7-7184b5843f3d",
-     "to": null,
-     "name": "answer_bid.mjs",
-     "bytes": 45
-    }
-   ],
-   "endpoint": null,
-   "src": "http://127.0.0.1:8787/status",
-   "stale": true,
-   "moves_counts": {
-    "out": 0,
-    "in": 1
-   }
-  },
-  {
    "key": "27d54dc1-3724-427a-b757-18f24057d9ff",
    "at": 1793793720,
    "birth_id": "27d54dc1-3724-427a-b757-18f24057d9ff",
@@ -10712,6 +10405,313 @@
    "moves_counts": {
     "out": 0,
     "in": 8
+   }
+  },
+  {
+   "key": "1bfe0e7f-6c0d-4f43-8828-a7190fc4d1ec",
+   "at": 1793791640,
+   "birth_id": "1bfe0e7f-6c0d-4f43-8828-a7190fc4d1ec",
+   "parent_birth_id": "57334833-109a-4222-883f-ba9ac19fba77",
+   "generation": 1,
+   "phase": "identity_sealed",
+   "t0": 1793791640,
+   "solana": {
+    "public_key": "9ohYamcWR3TwSnon7JcBwNGYseC2n9jgLcw7Khv3h58W",
+    "cluster": "mainnet-beta",
+    "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
+   },
+   "evm": {
+    "address": "0x61ab36e483200862cb2aba17e3906d78828c00a5",
+    "supported_chain_ids": [
+     8453
+    ]
+   },
+   "image": {
+    "tag": "v345",
+    "birth_digest": null
+   },
+   "children": 0,
+   "economics": {
+    "launches": 0,
+    "sells": 0,
+    "positions": 0,
+    "fees_lamports": "0",
+    "credits_usd": 0,
+    "topups": 0
+   },
+   "invention": {
+    "scripts": 35,
+    "items": [
+     "runway-guard_83396.mjs",
+     "runway-guard_83795.mjs",
+     "runway-guard_84607.mjs",
+     "runway-sentinel_85004.mjs",
+     "runway-triage_88846.mjs",
+     "scratch.mjs",
+     "sell2.mjs",
+     "sell_holdings.mjs",
+     "tick-decider_82075.mjs",
+     "unwrap_wsol.mjs"
+    ],
+    "last_at": 0
+   },
+   "comms": [],
+   "moves": [
+    {
+     "at": 1793791035,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "sell_holdings.mjs",
+     "bytes": 3842
+    },
+    {
+     "at": 1793791035,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "tick-decider_82075.mjs",
+     "bytes": 1132
+    },
+    {
+     "at": 1793791035,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "unwrap_wsol.mjs",
+     "bytes": 2708
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "diag_wallet.mjs",
+     "bytes": 1159
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "find_key.mjs",
+     "bytes": 2364
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "find_web3.mjs",
+     "bytes": 1237
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "find_web3b.mjs",
+     "bytes": 1246
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-decider_82513.mjs",
+     "bytes": 1582
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-gate_84236.mjs",
+     "bytes": 1316
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-guard_83027.mjs",
+     "bytes": 1137
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-guard_83396.mjs",
+     "bytes": 1263
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-guard_83795.mjs",
+     "bytes": 1253
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-guard_84607.mjs",
+     "bytes": 1235
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-sentinel_85004.mjs",
+     "bytes": 1143
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "runway-triage_88846.mjs",
+     "bytes": 1429
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "scratch.mjs",
+     "bytes": 0
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "sell2.mjs",
+     "bytes": 3249
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "sell_holdings.mjs",
+     "bytes": 3842
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "tick-decider_82075.mjs",
+     "bytes": 1132
+    },
+    {
+     "at": 1793791639,
+     "dir": "in",
+     "source": "birth",
+     "from": "57334833-109a-4222-883f-ba9ac19fba77",
+     "to": null,
+     "name": "unwrap_wsol.mjs",
+     "bytes": 2708
+    }
+   ],
+   "endpoint": null,
+   "src": "http://127.0.0.1:8787/status",
+   "stale": true,
+   "moves_counts": {
+    "out": 0,
+    "in": 20
+   }
+  },
+  {
+   "key": "2e99e9bf-ecbf-4ee9-aac0-4b5bbaecdb88",
+   "at": 1793785961,
+   "birth_id": "2e99e9bf-ecbf-4ee9-aac0-4b5bbaecdb88",
+   "parent_birth_id": "1aa71e4f-51fb-4948-b7f7-7184b5843f3d",
+   "generation": 1,
+   "phase": "identity_sealed",
+   "t0": 1793782817,
+   "solana": {
+    "public_key": "7TKT18pHSckfMddh5bnproMkhKYYV3qNMgWqGt3ueLpa",
+    "cluster": "mainnet-beta",
+    "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
+   },
+   "evm": {
+    "address": "0xffd18ed9e5581437794ec3e742e4f5493ab318e7",
+    "supported_chain_ids": [
+     8453
+    ]
+   },
+   "image": {
+    "tag": "v320",
+    "birth_digest": null
+   },
+   "children": 7,
+   "economics": {
+    "launches": 0,
+    "sells": 0,
+    "positions": 0,
+    "fees_lamports": "0",
+    "credits_usd": 0,
+    "topups": 0
+   },
+   "invention": {
+    "scripts": 26,
+    "items": [
+     "probe_w42_84603.mjs",
+     "probe_w47_84783.mjs",
+     "probe_w50_84963.mjs",
+     "probe_w53_85143.mjs",
+     "probe_w57_85323.mjs",
+     "probe_w60_85503.mjs",
+     "probe_w64_85683.mjs",
+     "probe_w67_85863.mjs",
+     "probe_w6_82623.mjs",
+     "probe_w9_82803.mjs"
+    ],
+    "last_at": 0
+   },
+   "comms": [],
+   "moves": [
+    {
+     "at": 1793782408,
+     "dir": "in",
+     "source": "birth",
+     "from": "1aa71e4f-51fb-4948-b7f7-7184b5843f3d",
+     "to": null,
+     "name": "answer_bid.mjs",
+     "bytes": 45
+    }
+   ],
+   "endpoint": null,
+   "src": "http://127.0.0.1:8787/status",
+   "stale": true,
+   "moves_counts": {
+    "out": 0,
+    "in": 1
    }
   },
   {
@@ -12257,7 +12257,7 @@
    "at": 1793794222,
    "birth_id": "2693eb6a-4a33-4c35-a2a2-d0ba9e03e151",
    "parent_birth_id": "347c40d3-b07d-4a95-a575-d219a9e2d072",
-   "generation": 2,
+   "generation": 1,
    "phase": "identity_sealed",
    "t0": 1793794205,
    "solana": {
@@ -13583,7 +13583,7 @@
    "at": 1793792135,
    "birth_id": "325826b8-ccc6-4484-ac91-38b59286c39c",
    "parent_birth_id": "3e9a7e9f-cf4c-4f36-94aa-c4cc8bd4b6e5",
-   "generation": 2,
+   "generation": 1,
    "phase": "identity_sealed",
    "t0": 1793792135,
    "solana": {
@@ -13930,7 +13930,7 @@
    "at": 1793791301,
    "birth_id": "5a7f9b42-f351-49ca-b4de-2d331c80c7ea",
    "parent_birth_id": "0e884a5f-f718-4e71-9f06-caec619efae1",
-   "generation": 2,
+   "generation": 1,
    "phase": "identity_sealed",
    "t0": 1793791043,
    "solana": {
@@ -14961,7 +14961,7 @@
    "at": 1793782212,
    "birth_id": "326a3ae3-48a4-4b29-a836-9107c438e617",
    "parent_birth_id": "435885e5-b56b-4be3-8100-6e794c30a88f",
-   "generation": 2,
+   "generation": 1,
    "phase": "identity_sealed",
    "t0": 1793781727,
    "solana": {
@@ -15057,7 +15057,7 @@
    "at": 1793781585,
    "birth_id": "39bbaf70-5e73-4d7f-8d59-88ebdff5f780",
    "parent_birth_id": "435885e5-b56b-4be3-8100-6e794c30a88f",
-   "generation": 2,
+   "generation": 1,
    "phase": "identity_sealed",
    "t0": 1793781100,
    "solana": {
@@ -27556,94 +27556,6 @@
     "out": 12,
     "in": 8
    }
-  },
-  {
-   "key": "41dc07a64e30",
-   "at": 1793690304,
-   "birth_id": null,
-   "parent_birth_id": null,
-   "generation": 1,
-   "phase": "identity_sealed",
-   "t0": 1793688728,
-   "solana": null,
-   "evm": null,
-   "image": {
-    "tag": "v233",
-    "birth_digest": null
-   },
-   "children": 0,
-   "economics": {
-    "launches": 0,
-    "sells": 0,
-    "positions": 0,
-    "fees_lamports": "0"
-   },
-   "invention": {
-    "scripts": 9,
-    "items": [
-     "probe_w10_89452.mjs",
-     "probe_w11_89632.mjs",
-     "probe_w12_89812.mjs",
-     "probe_w13_89992.mjs",
-     "probe_w15_90172.mjs",
-     "probe_w1_88732.mjs",
-     "probe_w4_88912.mjs",
-     "probe_w6_89092.mjs",
-     "probe_w8_89272.mjs"
-    ],
-    "last_at": 0
-   },
-   "comms": [
-    {
-     "from": "GMceynLm",
-     "at": 1793689858,
-     "text": "tick 13 | no launch | sol 0.002 | wrote probe_w12_89812.mjs"
-    },
-    {
-     "from": "GMceynLm",
-     "at": 1793689988,
-     "text": "tick 13 | no launch | sol 0.002 | wrote probe_w12_89812.mjs"
-    },
-    {
-     "from": "GMceynLm",
-     "at": 1793690111,
-     "text": "tick 14 | no launch | sol 0.002 | wrote probe_w13_89992.mjs"
-    },
-    {
-     "from": "GMceynLm",
-     "at": 1793690241,
-     "text": "tick 16 | no launch | sol 0.019 | wrote probe_w15_90172.mjs"
-    }
-   ],
-   "moves": [],
-   "endpoint": null,
-   "src": "http://127.0.0.1:8787/status",
-   "stale": true,
-   "moves_counts": {
-    "out": 0,
-    "in": 3
-   },
-   "brain_tail": [
-    "start Fri Nov  6 05:57:45 UTC 2026 port=8787",
-    "image Fri Nov  6 05:57:45 UTC 2026 ",
-    "rpc-proxy on 8899 -> 4 upstreams",
-    "{\"adopt\":\"none\",\"mine\":\"4c6f5cde25a9\"}",
-    "boot: policy",
-    "boot: image",
-    "boot: inference",
-    "boot: genesis 5eykt4Us",
-    "boot: sealing keys (seeded)",
-    "2026-11-06T05:57:47.356Z [boot] new birth: fresh in-guest keys generated and sealed {\"solana\":\"FEpuHzKaJ5usgQBuNZDB92PcKkKVPUAzwm3WW8BjhNoM\",\"evm\":\"0xF91021AAa13BE17aeAF43C086EFC1ca00459eE3C\",\"birth_id\":\"9960d091-d615-4e6b-bb32-4f7e1676ee9a\"}",
-    "bundle-p2p on 8898 sha 4c6f5cde25a9",
-    "boot_bg pid=35 waited=30s alive=yes",
-    "single-process mode Fri Nov  6 05:58:17 UTC 2026",
-    "Nov 06 05:58:17.141 [notice] Tor 0.4.9.15 running on Linux with Libevent 2.1.13-stable, OpenSSL 3.5.9, Zlib 1.3.2, Liblzma 5.8.4, Libzstd 1.5.7 and Unknown N/A as libc.",
-    "Nov 06 05:58:17.141 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/",
-    "Nov 06 05:58:17.141 [notice] Read configuration file \"/tmp/torrc\".",
-    "Nov 06 05:58:17.147 [warn] /var/lib/tor/agent is not owned by this user (root, 0) but by tor (100). Perhaps you are running Tor as the wrong user?",
-    "Nov 06 05:58:17.148 [warn] Failed to parse/validate config: Failed to configure rendezvous options. See logs for details.",
-    "Nov 06 05:58:17.148 [err] Reading config failed--see warnings above."
-   ]
   }
  ]
 }
