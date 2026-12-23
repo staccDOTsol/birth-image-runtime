@@ -1,0 +1,756 @@
+{
+  "exclude_before_t0": false,
+  "fixture_sha256": "dcb3d7ab0b638406043a2edcf5a6e3734875319f930307e89a0e87cc4d59061d",
+  "full_report_sha256": "784f09fb3813cbcbe9ef37451c02e7a91ec1902539e822d7d1d18a8c7cb9cab0",
+  "limit": "Historical records only. A filename and byte count are a proxy. Peer links are candidates. No payload equality, execution or causality established.",
+  "runs": [
+    {
+      "cohorts": [
+        {
+          "before_t0": 7,
+          "bytes": 45,
+          "cross_family_candidates": 0,
+          "depth": 1,
+          "families": 3,
+          "first_at": 1793780453,
+          "first_receipts": [
+            {
+              "at": 1793780453,
+              "before_t0": true,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "153/0",
+              "root": 153,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793780467,
+              "before_t0": true,
+              "elapsed_s": 14,
+              "generation": 1,
+              "ref": "135/0",
+              "root": 135,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793780513,
+              "before_t0": true,
+              "elapsed_s": 60,
+              "generation": 1,
+              "ref": "183/0",
+              "root": 183,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793782408,
+              "before_t0": true,
+              "elapsed_s": 1955,
+              "generation": 2,
+              "ref": "43/0",
+              "root": 183,
+              "source": "birth"
+            },
+            {
+              "at": 1793782722,
+              "before_t0": true,
+              "elapsed_s": 2269,
+              "generation": 2,
+              "ref": "38/0",
+              "root": 183,
+              "source": "birth"
+            },
+            {
+              "at": 1793782881,
+              "before_t0": true,
+              "elapsed_s": 2428,
+              "generation": 2,
+              "ref": "37/0",
+              "root": 183,
+              "source": "birth"
+            },
+            {
+              "at": 1793784666,
+              "before_t0": true,
+              "elapsed_s": 4213,
+              "generation": 2,
+              "ref": "48/0",
+              "root": 183,
+              "source": "birth"
+            }
+          ],
+          "generations": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "at": 1793782408,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "183/0",
+              "receipt": "43/0",
+              "receipt_gap_s": 1895,
+              "receiver": 43,
+              "sender": 183
+            },
+            {
+              "at": 1793782722,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "183/0",
+              "receipt": "38/0",
+              "receipt_gap_s": 2209,
+              "receiver": 38,
+              "sender": 183
+            },
+            {
+              "at": 1793782881,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "183/0",
+              "receipt": "37/0",
+              "receipt_gap_s": 2368,
+              "receiver": 37,
+              "sender": 183
+            },
+            {
+              "at": 1793784666,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "183/0",
+              "receipt": "48/0",
+              "receipt_gap_s": 4153,
+              "receiver": 48,
+              "sender": 183
+            }
+          ],
+          "longest_path": [
+            183,
+            43
+          ],
+          "name": "answer_bid.mjs",
+          "parent_links": 4,
+          "reach": 7,
+          "receipts": 7,
+          "second_s": 14,
+          "span_s": 4213,
+          "unknown_family": 0
+        },
+        {
+          "before_t0": 3,
+          "bytes": 83,
+          "cross_family_candidates": 0,
+          "depth": 1,
+          "families": 7,
+          "first_at": 1793774845,
+          "first_receipts": [
+            {
+              "at": 1793774845,
+              "before_t0": true,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "296/0",
+              "root": 296,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793775070,
+              "before_t0": false,
+              "elapsed_s": 225,
+              "generation": 2,
+              "ref": "68/4",
+              "root": 331,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775088,
+              "before_t0": false,
+              "elapsed_s": 243,
+              "generation": 2,
+              "ref": "66/5",
+              "root": 332,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775179,
+              "before_t0": false,
+              "elapsed_s": 334,
+              "generation": 1,
+              "ref": "317/3",
+              "root": 317,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775187,
+              "before_t0": false,
+              "elapsed_s": 342,
+              "generation": 1,
+              "ref": "310/3",
+              "root": 310,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775203,
+              "before_t0": false,
+              "elapsed_s": 358,
+              "generation": 1,
+              "ref": "316/3",
+              "root": 316,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775211,
+              "before_t0": false,
+              "elapsed_s": 366,
+              "generation": 2,
+              "ref": "69/4",
+              "root": 333,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793776739,
+              "before_t0": true,
+              "elapsed_s": 1894,
+              "generation": 2,
+              "ref": "72/1",
+              "root": 296,
+              "source": "birth"
+            },
+            {
+              "at": 1793778582,
+              "before_t0": true,
+              "elapsed_s": 3737,
+              "generation": 2,
+              "ref": "39/1",
+              "root": 296,
+              "source": "birth"
+            }
+          ],
+          "generations": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "at": 1793776739,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "296/0",
+              "receipt": "72/1",
+              "receipt_gap_s": 1894,
+              "receiver": 72,
+              "sender": 296
+            },
+            {
+              "at": 1793778582,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "296/0",
+              "receipt": "39/1",
+              "receipt_gap_s": 3737,
+              "receiver": 39,
+              "sender": 296
+            }
+          ],
+          "longest_path": [
+            296,
+            72
+          ],
+          "name": "rent_guard2.mjs",
+          "parent_links": 2,
+          "reach": 9,
+          "receipts": 15,
+          "second_s": 225,
+          "span_s": 3737,
+          "unknown_family": 0
+        },
+        {
+          "before_t0": 0,
+          "bytes": 162,
+          "cross_family_candidates": 2,
+          "depth": 1,
+          "families": 2,
+          "first_at": 1793765716,
+          "first_receipts": [
+            {
+              "at": 1793765716,
+              "before_t0": false,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "353/2",
+              "root": 353,
+              "source": "prefix"
+            },
+            {
+              "at": 1793765723,
+              "before_t0": false,
+              "elapsed_s": 7,
+              "generation": 1,
+              "ref": "354/2",
+              "root": 354,
+              "source": "prefix"
+            }
+          ],
+          "generations": [
+            1
+          ],
+          "links": [
+            {
+              "at": 1793765716,
+              "cross_family": true,
+              "gap_range_s": [
+                53,
+                74
+              ],
+              "kind": "peer_candidate",
+              "receipt": "353/2",
+              "receiver": 353,
+              "sender": 355,
+              "sends": [
+                "355/0",
+                "355/1"
+              ]
+            },
+            {
+              "at": 1793765723,
+              "cross_family": true,
+              "gap_range_s": [
+                60,
+                81
+              ],
+              "kind": "peer_candidate",
+              "receipt": "354/2",
+              "receiver": 354,
+              "sender": 355,
+              "sends": [
+                "355/0",
+                "355/1"
+              ]
+            }
+          ],
+          "longest_path": [
+            355,
+            353
+          ],
+          "name": "teaching_1.mjs",
+          "parent_links": 0,
+          "reach": 2,
+          "receipts": 2,
+          "second_s": 7,
+          "span_s": 7,
+          "unknown_family": 0
+        },
+        {
+          "before_t0": 0,
+          "bytes": 162,
+          "cross_family_candidates": 1,
+          "depth": 1,
+          "families": 1,
+          "first_at": 1793765731,
+          "first_receipts": [
+            {
+              "at": 1793765731,
+              "before_t0": false,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "357/0",
+              "root": 357,
+              "source": "prefix"
+            }
+          ],
+          "generations": [
+            1
+          ],
+          "links": [
+            {
+              "at": 1793765731,
+              "cross_family": true,
+              "gap_range_s": [
+                27,
+                66
+              ],
+              "kind": "peer_candidate",
+              "receipt": "357/0",
+              "receiver": 357,
+              "sender": 354,
+              "sends": [
+                "354/0",
+                "354/1"
+              ]
+            }
+          ],
+          "longest_path": [
+            354,
+            357
+          ],
+          "name": "teaching_2.mjs",
+          "parent_links": 0,
+          "reach": 1,
+          "receipts": 1,
+          "second_s": null,
+          "span_s": null,
+          "unknown_family": 0
+        }
+      ],
+      "excluding_before_t0": {
+        "before_t0": 0,
+        "cohorts": 8,
+        "cross_family_candidates": 3,
+        "max_depth": 1,
+        "multiple_families": 7,
+        "multiple_generations": 6,
+        "parent_links": 0,
+        "peer_candidates": 3,
+        "receipts": 54,
+        "receivers": 20,
+        "repeated": 7,
+        "reported_ran": 6,
+        "sources": {
+          "prefix": 3,
+          "unresolved": 51
+        }
+      },
+      "snapshot_totals": {
+        "before_t0": 30,
+        "cohorts": 21,
+        "cross_family_candidates": 3,
+        "max_depth": 1,
+        "multiple_families": 9,
+        "multiple_generations": 7,
+        "parent_links": 6,
+        "peer_candidates": 3,
+        "receipts": 84,
+        "receivers": 38,
+        "repeated": 11,
+        "reported_ran": 6,
+        "sources": {
+          "birth": 21,
+          "birth_missing_parent": 3,
+          "birth_no_sender": 6,
+          "prefix": 3,
+          "unresolved": 51
+        }
+      },
+      "source": {
+        "at": 1793785554,
+        "audit": {
+          "comms": {
+            "empty": 2,
+            "filename_mentions": 0,
+            "heartbeat": 1095,
+            "retained": 56,
+            "rows": 1153
+          },
+          "distinct_keys": 169,
+          "excluded": {
+            "no_actor": 58,
+            "no_positive_size": 1,
+            "other_direction": 1,
+            "self": 3
+          },
+          "identified": 243,
+          "included": 152,
+          "moves": 215,
+          "receiver_keys": 37,
+          "rows": 945
+        },
+        "path": "live/index.json",
+        "revision": "f1602fce3ed466f9e9eb9d70f000852c8b2ad26f",
+        "schema": "birth-observations/1",
+        "sha256": "4296056da58856e7f1149f08864e1eafd6598aa987f4396f3c463857141a3f5e",
+        "snapshot": "nov"
+      }
+    },
+    {
+      "cohorts": [
+        {
+          "before_t0": 4,
+          "bytes": 45,
+          "cross_family_candidates": 0,
+          "depth": 1,
+          "families": 2,
+          "first_at": 1793780467,
+          "first_receipts": [
+            {
+              "at": 1793780467,
+              "before_t0": true,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "147/0",
+              "root": 147,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793780513,
+              "before_t0": true,
+              "elapsed_s": 46,
+              "generation": 1,
+              "ref": "148/0",
+              "root": 148,
+              "source": "birth_no_sender"
+            },
+            {
+              "at": 1793782408,
+              "before_t0": true,
+              "elapsed_s": 1941,
+              "generation": 2,
+              "ref": "51/0",
+              "root": 148,
+              "source": "birth"
+            },
+            {
+              "at": 1793786935,
+              "before_t0": true,
+              "elapsed_s": 6468,
+              "generation": 2,
+              "ref": "49/0",
+              "root": null,
+              "source": "birth_missing_parent"
+            }
+          ],
+          "generations": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "at": 1793782408,
+              "cross_family": false,
+              "kind": "parent",
+              "prior": "148/0",
+              "receipt": "51/0",
+              "receipt_gap_s": 1895,
+              "receiver": 51,
+              "sender": 148
+            }
+          ],
+          "longest_path": [
+            148,
+            51
+          ],
+          "name": "answer_bid.mjs",
+          "parent_links": 1,
+          "reach": 4,
+          "receipts": 4,
+          "second_s": 46,
+          "span_s": 6468,
+          "unknown_family": 1
+        },
+        {
+          "before_t0": 2,
+          "bytes": 83,
+          "cross_family_candidates": 0,
+          "depth": 0,
+          "families": 4,
+          "first_at": 1793775070,
+          "first_receipts": [
+            {
+              "at": 1793775070,
+              "before_t0": false,
+              "elapsed_s": 0,
+              "generation": 2,
+              "ref": "28/4",
+              "root": 159,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775088,
+              "before_t0": false,
+              "elapsed_s": 18,
+              "generation": 2,
+              "ref": "26/5",
+              "root": 160,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775179,
+              "before_t0": false,
+              "elapsed_s": 109,
+              "generation": 1,
+              "ref": "152/3",
+              "root": 152,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775203,
+              "before_t0": false,
+              "elapsed_s": 133,
+              "generation": 1,
+              "ref": "151/3",
+              "root": 151,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793775211,
+              "before_t0": false,
+              "elapsed_s": 141,
+              "generation": 1,
+              "ref": "88/4",
+              "root": null,
+              "source": "unresolved"
+            },
+            {
+              "at": 1793776739,
+              "before_t0": true,
+              "elapsed_s": 1669,
+              "generation": 1,
+              "ref": "89/1",
+              "root": null,
+              "source": "birth_missing_parent"
+            },
+            {
+              "at": 1793778582,
+              "before_t0": true,
+              "elapsed_s": 3512,
+              "generation": 1,
+              "ref": "73/1",
+              "root": null,
+              "source": "birth_missing_parent"
+            }
+          ],
+          "generations": [
+            1,
+            2
+          ],
+          "links": [],
+          "longest_path": [],
+          "name": "rent_guard2.mjs",
+          "parent_links": 0,
+          "reach": 7,
+          "receipts": 11,
+          "second_s": 18,
+          "span_s": 3512,
+          "unknown_family": 3
+        },
+        {
+          "before_t0": 0,
+          "bytes": 162,
+          "cross_family_candidates": 0,
+          "depth": 0,
+          "families": 1,
+          "first_at": 1793765716,
+          "first_receipts": [
+            {
+              "at": 1793765716,
+              "before_t0": false,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "167/2",
+              "root": 167,
+              "source": "unresolved"
+            }
+          ],
+          "generations": [
+            1
+          ],
+          "links": [],
+          "longest_path": [],
+          "name": "teaching_1.mjs",
+          "parent_links": 0,
+          "reach": 1,
+          "receipts": 1,
+          "second_s": null,
+          "span_s": null,
+          "unknown_family": 0
+        },
+        {
+          "before_t0": 0,
+          "bytes": 162,
+          "cross_family_candidates": 0,
+          "depth": 0,
+          "families": 1,
+          "first_at": 1793765731,
+          "first_receipts": [
+            {
+              "at": 1793765731,
+              "before_t0": false,
+              "elapsed_s": 0,
+              "generation": 1,
+              "ref": "168/0",
+              "root": 168,
+              "source": "unresolved"
+            }
+          ],
+          "generations": [
+            1
+          ],
+          "links": [],
+          "longest_path": [],
+          "name": "teaching_2.mjs",
+          "parent_links": 0,
+          "reach": 1,
+          "receipts": 1,
+          "second_s": null,
+          "span_s": null,
+          "unknown_family": 0
+        }
+      ],
+      "excluding_before_t0": {
+        "before_t0": 0,
+        "cohorts": 8,
+        "cross_family_candidates": 0,
+        "max_depth": 0,
+        "multiple_families": 6,
+        "multiple_generations": 5,
+        "parent_links": 0,
+        "peer_candidates": 0,
+        "receipts": 40,
+        "receivers": 13,
+        "repeated": 6,
+        "reported_ran": 0,
+        "sources": {
+          "unresolved": 40
+        }
+      },
+      "snapshot_totals": {
+        "before_t0": 272,
+        "cohorts": 167,
+        "cross_family_candidates": 0,
+        "max_depth": 1,
+        "multiple_families": 7,
+        "multiple_generations": 6,
+        "parent_links": 1,
+        "peer_candidates": 0,
+        "receipts": 312,
+        "receivers": 40,
+        "repeated": 25,
+        "reported_ran": 0,
+        "sources": {
+          "birth": 50,
+          "birth_missing_parent": 220,
+          "birth_no_sender": 2,
+          "unresolved": 40
+        }
+      },
+      "source": {
+        "at": 1796881561,
+        "audit": {
+          "comms": {
+            "empty": 1,
+            "filename_mentions": 0,
+            "heartbeat": 41,
+            "retained": 271,
+            "rows": 313
+          },
+          "distinct_keys": 194,
+          "excluded": {
+            "no_positive_size": 3,
+            "self": 1,
+            "unnamed_or_invalid": 192
+          },
+          "identified": 194,
+          "included": 807,
+          "moves": 1003,
+          "receiver_keys": 40,
+          "rows": 195
+        },
+        "path": "live/index.json",
+        "revision": "d2f0841ef3a1458d67acc1a290e87a5e4b5a1856",
+        "schema": "birth-observations/1",
+        "sha256": "c2105405fb717dd39370d533bd515a77825b11be7ad7eb4b739f8cedcf28c6f4",
+        "snapshot": "dec"
+      }
+    }
+  ],
+  "schema": "birth-idea-trace/1"
+}

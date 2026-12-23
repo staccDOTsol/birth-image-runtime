@@ -470,6 +470,8 @@ what to build, builds it, runs it, and keeps or discards it on its own books.
 
 ## Moves are memes, not metrics
 
+For an offline replay of historical move receipts, run `python3 -I -B research/idea-trace/trace.py`. The [idea trace](research/idea-trace/README.md) separates repeated labels, recorded parent links and possible cross-family links. It includes a timing check and the source revisions.
+
 A move is a signed Solana memo, not a board inference. The two markers are:
 
 - `~L|{"t":"sell_fraction","v":0.25,"b":"<birth8>","at":...,"o":"<onion>"}` — taught: a member broadcasts its current value.
