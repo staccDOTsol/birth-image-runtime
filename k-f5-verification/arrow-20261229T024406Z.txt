@@ -1,0 +1,800 @@
+CAIRN PAID WORKER, PROOF FILE
+project proj_1196, job i003, worker arrow-holosol-chi-1 on holosol-chi-1
+written 20261229T024406Z by the worker program (version 2026-12-26.20), not by the model
+models: local-cli/claude-opus-5-5 x10
+cost: $0.0000 for 10 answers, 155 seconds
+websites reached: api.github.com x3, gist.github.com x1, gist.githubusercontent.com x3, raw.githubusercontent.com x1, solana.box x3
+sealed box: no logins, no keys, no private network. Nothing was deployed from here.
+
+REPORT
+**Source state.** Gist pin 43247b0c still returns HTTP 200 with 43 files. The gist HEAD has moved to 88b930c9 (2026-12-28T21:53:50Z, 60 files), so the pin is 10 revisions behind [#1][#2]. birth-image-runtime `main` is still d2f0841e (2026-12-17). tree.json there is 283,846 B with sha256 10df7593…3da1, unchanged from the earlier fact [#1].
+
+**What holds**
+- 194/194 inclusion proofs fold to the root 113f671c…. The scheme is sha256(L||R) with depth 8 for every leaf [#4].
+- Every leaf equals sha256("birth_id:wallet"), 194/194 [#5].
+- Tampered proofs are all rejected: flipped leaf, swapped side, truncated proof and foreign proof were each accepted 0/194 times [#4].
+- The gist's public-tree-ab0c9a1 manifest (sha256 eefece4c…) matches a real clone at ab0c9a1 (tree 9336617b): 57/57 files, 0 mismatches [#5].
+- The declared roots=127 matches the 127 nodes that have no parent [#6].
+
+**Misses (each has a repro in /work/out)**
+1. **No leaf/node domain separation.** An internal node submitted as a leaf with the shortened proof is accepted [#4]. The risk is low if the verifier always recomputes the leaf from birth_id:wallet and enforces depth 8. It is real for any verifier that takes the leaf hash as given.
+2. **The tree does not show identity-distinctness.** 115/194 leaf wallets have no mainnet account at slot 487233181 (answered by own-node) [#7][#8]. The 79 that exist are all System-owned, and 12 hold under 0.001 SOL [#7]. Inclusion only proves a string was committed. The nulls may just be never-funded wallets, but the claim is unproven.
+3. **`gen` is not depth.** It equals path length minus 1 in 0/194 lineage entries; for example, gen 13 appears with path lengths 1, 2 and 3 [#4][#5].
+4. **Static snapshot, no availability check.**
+   - All 231/231 nodes have stale=true, and 58 have image=null [#6].
+   - All 37 gen-0 roots have at=0 [#7].
+   - tree.at is 2026-11-24T00:57:16Z [#4].
+   - There is no continuous or third-party check, which the row baseline asks for.
+5. **Single vendor, unsigned.** Everything is hosted on GitHub only, and the manifest is self-described as "unsigned" [#3]. There is no mirror or CI run, so Tier-3 is unmet.
+6. **Self-referential repetition.** "194/194" is restated in 6 pinned gist files, all resting on one owner-produced artifact [#6].
+
+**Files in /work/out/**
+- i003_miss_list.md
+- i003_wallet_status.csv (194 rows, 79 True / 115 False) [#8]
+- i003_solana_getMultipleAccounts_0-100_slot487233181.json and i003_solana_getMultipleAccounts_100-194_slot487233181.json (raw responses)
+- merkle_uat.py, uat2.py, uat3.py (stdlib-only; run with `python3 -I <script> tree.json`)
+- the timestamped i003_merkle_uat_*.log
+- SHA256SUMS, which verified 8/8 OK [#8]
+
+STILL TO DO:
+1. Owner: in birth-image-runtime, switch to H(0x00||leaf) and H(0x01||L||R), have the verifier enforce depth 8, then republish tree.json and the root.
+2. Define or fix the `gen` semantics, and set real `at` values for the 37 gen-0 roots.
+3. Publish a per-wallet existence check pinned to a slot, keeping the 115 nulls as negatives.
+4. Add a signed manifest plus a non-GitHub mirror and a scheduled public CI run of the verifier for continuous availability.
+5. Re-pin the deliverable to the current gist HEAD (88b930c9) or explain the 10-revision drift.
+
+COMMAND #1, exit code 0, 1.6 s
+set -u
+mkdir -p /work/out /work/dl/i003 /work/scripts
+echo "== /work contents =="; ls -la /work | head -30; ls /work/scripts /work/out 2>/dev/null | head -30
+cd /work/dl/i003
+echo "== gist revision =="
+curl -s -o gist.json -w 'http=%{http_code} bytes=%{size_download}\n' https://api.github.com/gists/6bc859e24401e5973961f4e51ff5cbc6/43247b0cc166738481a02245e4c1250d9262ce0c
+python3 -I -c 'import json,sys;g=json.load(open(sys.argv[1]));print("files",len(g.get("files",{})),"updated",g.get("updated_at"),"hist",len(g.get("history",[])));print(sorted(g["files"])[:43])' gist.json 2>&1 | head -c 1500
+echo; echo "== latest gist =="
+curl -s https://api.github.com/gists/6bc859e24401e5973961f4e51ff5cbc6 -o gist_latest.json -w 'http=%{http_code}\n'
+jq -r '.updated_at, (.history[0].version), (.files|length)' gist_latest.json
+echo "== repo HEAD =="
+curl -s https://api.github.com/repos/staccDOTsol/birth-image-runtime/commits/main | jq -r '.sha, .commit.committer.date' 
+curl -sL -o tree_pin.json -w 'http=%{http_code}\n' https://raw.githubusercontent.com/staccDOTsol/birth-image-runtime/d2f0841ef3a1458d67acc1a290e87a5e4b5a1856/tree.json
+sha256sum tree_pin.json; wc -c tree_pin.json
+--- output
+== /work contents ==
+total 16
+drwxr-xr-x  5 worker worker 4096 Dec 29 02:41 .
+drwxr-xr-x 10 worker worker  280 Dec 29 02:41 ..
+drwxr-xr-x  3 worker worker 4096 Dec 29 02:41 dl
+drwxr-xr-x  2 worker worker 4096 Dec 29 02:41 out
+drwxr-xr-x  2 worker worker 4096 Dec 29 02:41 scripts
+/work/out:
+
+/work/scripts:
+== gist revision ==
+http=200 bytes=994997
+files 43 updated 2026-12-28T21:55:38Z hist 30
+['01_prose.md', '01_prose_anthropic.md', '01_prose_openai.md', '02_implicit.md', 'archive-research-and-coverage-openai.md', 'arrow-model-inventory-openai.csv', 'birth-image-history-openai.md', 'birth-image-markdown-history-openai.csv', 'capability-axes-openai.csv', 'capability-cube-openai.md', 'capability-cube-openai.mmd', 'capability-cube-openai.tex', 'capability-pairs-openai.md', 'composition-evidence-openai.md', 'deepseek-runtime-evidence-openai.md', 'expanded-capabilities.md', 'expanded-capabilities.mmd', 'expanded-capabilities.tex', 'hf-collections-openai.csv', 'hf-deep-evidence-openai.md', 'hf-inventory-openai.csv', 'historic-research-receipts-openai.md', 'historical-engineering-openai.md', 'holoio-release-evidence-openai.md', 'holosol-api-inventory-openai.csv', 'holosol-openai.md', 'hopes-fears.md', 'hopes-fears.tex', 'lecore-measured-evidence-openai.md', 'linked-account-repositories-openai.csv', 'openai-findings.md', 'openai-findings.mmd', 'openai-findings.tex', 'portable-integrity-receipts-openai.md', 'prior-portfolio-evidence-openai.md', 'production-portfolio-evidence-openai.md', 'public-gist-catalog-openai.csv', 'public-gist-file-provenance-openai.csv', 'public-repository-catalog-openai.csv', 'qwencoin-historical-evidence-openai.md', 'transport-evidence-openai.md', 'z-capability-cube-openai.csv', 'z-capability-pairs-openai.csv']
+
+== latest gist ==
+http=200
+2026-12-28T21:55:38Z
+88b930c9d17d8d3179c61b02f1f6ad48c895efd0
+60
+== repo HEAD ==
+d2f0841ef3a1458d67acc1a290e87a5e4b5a1856
+2026-12-17T03:25:22Z
+http=200
+10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1  tree_pin.json
+283846 tree_pin.json
+
+COMMAND #2, exit code 0, 0.1 s
+set -u
+cd /work/dl/i003
+echo "== tree.json shape =="
+python3 -I -c '
+import json,sys
+t=json.load(open(sys.argv[1]))
+print(type(t).__name__, list(t)[:20] if isinstance(t,dict) else len(t))
+for k,v in (t.items() if isinstance(t,dict) else []):
+  if isinstance(v,list): print(k,"list",len(v), json.dumps(v[0])[:400])
+  elif isinstance(v,dict): print(k,"dict",len(v), list(v)[:8])
+  else: print(k,repr(v)[:200])
+' tree_pin.json 2>&1 | head -c 2000
+echo; echo "== pin position in gist history =="
+jq -r '.history | to_entries[] | select(.value.version|startswith("43247b0c")) | "idx=\(.key) committed=\(.value.committed_at)"' gist_latest.json
+jq -r '.history[0:3][] | "\(.version[0:8]) \(.committed_at)"' gist_latest.json
+echo "== files added after pin =="
+comm -13 <(jq -r '.files|keys[]' gist.json|sort) <(jq -r '.files|keys[]' gist_latest.json|sort) | head -20
+--- output
+== tree.json shape ==
+dict ['at', 'nodes', 'edges', 'roots', 'orphan_edges', 'gens', 'root', 'leaves', 'proofs', 'lineage', 'tree']
+at 1795481836
+nodes 231
+edges 104
+roots 127
+orphan_edges 0
+gens dict 4 ['0', '1', '2', '13']
+root '113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173'
+leaves list 194 {"birth_id": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "wallet": "J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", "leaf": "9898544ea3e602c3ea1eb8ee150e4199005a99841acccd2899eda238ea8c516c"}
+proofs dict 194 ['J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z', 'HMaPxvJ61q17evP6ysFiTG1NgFhFRS224mKmoL9kJjqA', '9WwDhsovt6fa3E28KiBWRzwftyrPSM6ETjzsjj7sbmy', '7z8AahB4ip4ckUF1WLhq3Zyu1dCwph7PdUvrxaQJjaPT', '95JovM8TBVKDFwuyH1GagF7JpBu7oFL1arKa11wJBVJq', 'A3X1DhkUTCVzUA1TriLZQiSKLJYBemaUQoLMJr3wby3M', '4Z5imVdKfkNtFWTtLDx1SDzqR4Srxd5mUUqbQpbgcJYD', 'AZ98xNdbLL1sfVoksHMiYsgQMYnuu8V3BHzg7b9Cwyfd']
+lineage list 194 {"birth_id": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "wallet": "J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", "gen": 13, "root": "fcd367d5-4bfc-43d7-b036-bd2d8d59d95a", "path": ["b2fb0227-e809-49dc-9023-5b71a6aa9b50", "fcd367d5-4bfc-43d7-b036-bd2d8d59d95a"]}
+tree dict 2 ['nodes', 'edges']
+
+== pin position in gist history ==
+idx=10 committed=2026-12-26T00:23:28Z
+88b930c9 2026-12-28T21:53:50Z
+ab0c9a1d 2026-12-28T07:01:35Z
+29ef62f8 2026-12-28T05:37:51Z
+== files added after pin ==
+amd_revert_50_daemon_poll_50ms_interval.jsonl
+amd_revert_50_in_process_cycle.jsonl
+amd_revert_50_subprocess_cli_count1.jsonl
+blackrock-audit-lean-build-20261226.log
+blackrock-audit-lean-verify-20261226.out
+cascades-lean-build-20261226.log
+cascades-lean-verify-20261226.out
+holoio-v0.1.0-arm64-offline-serial-20261226.log
+holoio-v0.1.0-boot-results-20261226.json
+holoio-verify-receipt.py
+public-tree-ab0c9a1.manifest.json
+public-tree-integrity.md
+qwen4-revert-50-linux-poll-random-phase-20261226.jsonl
+qwen4-revert-50-linux-summary-20261226.json
+qwen4-unittest-20261226.log
+verify_all.py
+verify_public_manifest.py
+
+COMMAND #3, exit code 0, 0.4 s
+set -u
+cd /work/dl/i003
+python3 -I -c '
+import json,sys
+t=json.load(open(sys.argv[1]))
+w=t["leaves"][0]["wallet"]
+print("proof0:",json.dumps(t["proofs"][w])[:600])
+print("gens:",{k:(len(v) if hasattr(v,"__len__") else v) for k,v in t["gens"].items()})
+print("at:",t["at"])
+' tree_pin.json
+mkdir -p gist_latest_files
+for f in verify_public_manifest.py public-tree-ab0c9a1.manifest.json public-tree-integrity.md; do
+  jq -r --arg f "$f" '.files[$f] | "\(.size) truncated=\(.truncated) \(.raw_url)"' gist_latest.json
+  url=$(jq -r --arg f "$f" '.files[$f].raw_url' gist_latest.json)
+  curl -s "$url" -o "gist_latest_files/$f"
+done
+echo "== verifier (hash/leaf logic) =="
+grep -nE 'sha256|leaf|def |sorted|0x|b"\\x|concat|\+' gist_latest_files/verify_public_manifest.py | head -40
+echo "== integrity md head =="
+head -c 900 gist_latest_files/public-tree-integrity.md
+--- output
+proof0: [{"hash": "a347ff523f99018ea8a7218d1ccf08815576812b92a331d61fe813a84b500950", "left": false}, {"hash": "a69d4d7c39000a111fc3811f4f7de621ed28890937ed7ae86eb1cb8a20b5208a", "left": false}, {"hash": "4eb45576916ebfab444c961824960ce256df02f4c130135db81844d7112385ab", "left": false}, {"hash": "2a146adbd731b8d9761e7895fdda72ce4ee0c95abd588b971db1bb4b09a0593d", "left": false}, {"hash": "129665ba8595102df7290eeb625e456d943d2f0a21e9daa40b82ed7b6459a8f3", "left": false}, {"hash": "a03e2a1d7806e6fb42d47b132e576f2325c07b5d36e230b008d9ce1e3fa3aae5", "left": false}, {"hash": "165176332b79292e552af5327bedc91
+gens: {'0': 37, '1': 146, '2': 27, '13': 21}
+at: 1795481836
+4052 truncated=false https://gist.githubusercontent.com/staccDOTsol/6bc859e24401e5973961f4e51ff5cbc6/raw/105d3461570789371423ba30e6bc7f2160c50d33/verify_public_manifest.py
+9670 truncated=false https://gist.githubusercontent.com/staccDOTsol/6bc859e24401e5973961f4e51ff5cbc6/raw/0c98b259c9d73ad0498c52df93bace8e0a362b76/public-tree-ab0c9a1.manifest.json
+1516 truncated=false https://gist.githubusercontent.com/staccDOTsol/6bc859e24401e5973961f4e51ff5cbc6/raw/33375c91d1bb7d4022d818649f17ef0002a084ec/public-tree-integrity.md
+== verifier (hash/leaf logic) ==
+13:def check(root, manifest_file, expected_digest, expected_revision):
+17:    if hashlib.sha256(raw).hexdigest() != expected_digest:
+19:    def no_duplicate_keys(pairs):
+29:    if m["schema"] != "public-gist-tree-sha256-v1" or m["gist_id"] != "6bc859e24401e5973961f4e51ff5cbc6" or m["revision"] != expected_revision:
+38:        if not isinstance(e, dict) or set(e) != {"path", "bytes", "sha256"}:
+40:        n, size, digest = e["path"], e["bytes"], e["sha256"]
+49:    errors = [f"missing {n}" for n in sorted(missing)] + [f"unexpected {n}" for n in sorted(unexpected)]
+50:    for n in sorted(set(expected) & set(observed)):
+56:        h = hashlib.sha256()
+60:                actual_size += len(block)
+68:def main():
+72:    p.add_argument("--expected-manifest-sha256", required=True)
+76:        n, size = check(a.root, a.manifest, a.expected_manifest_sha256, a.expected_revision)
+== integrity md head ==
+# Historical public-tree integrity check
+
+This unsigned SHA-256 manifest records the complete 57-file public Gist tree at revision `ab0c9a1de62d5452f3123d29df868d9044368383` (Git tree `9336617bf1ecaf94804e1d9fae52b58ef31441f2`). It excludes this later note, the verifier, and the manifest itself. It is **not** a manifest of the later amended tree and is **not** a signature or proof of independent signer identity.
+
+Manifest SHA-256: `eefece4c2942bb2be399905563f08d6ab4434512c21729f6c348a1a5dc0bf16d`.
+
+To verify a local checkout of that exact historical revision offline, keep the manifest and verifier outside the checkout and run:
+
+```bash
+python3 verify_public_manifest.py /path/to/historical-checkout public-tree-ab0c9a1.manifest.json \
+  --expected-manifest-sha256 eefece4c2942bb2be399905563f08d6ab4434512c21729f6c348a1a5dc0bf16d \
+  --expected-revision ab0c9a1de62d5452f3123d29df868d904436838
+
+COMMAND #4, exit code 0, 0.1 s
+set -u
+cat > /work/scripts/merkle_uat.py <<'EOF'
+import json,sys,hashlib,itertools,collections
+t=json.load(open(sys.argv[1]))
+H=lambda b:hashlib.sha256(b).digest()
+root=t["root"]; leaves=t["leaves"]; proofs=t["proofs"]
+def fold(leafhex,proof,mode):
+    cur=bytes.fromhex(leafhex)
+    for s in proof:
+        sib=bytes.fromhex(s["hash"])
+        if mode=="raw": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(a+b)
+        elif mode=="hex": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(a.hex().encode()+b.hex().encode())
+        elif mode=="sorted": a,b=sorted([cur,sib]); cur=H(a+b)
+        elif mode=="raw01": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(b"\x01"+a+b)
+    return cur.hex()
+modes={}
+for m in ["raw","hex","sorted","raw01"]:
+    ok=sum(fold(l["leaf"],proofs.get(l["wallet"],[]),m)==root for l in leaves)
+    modes[m]=ok
+print("MODES ok/194:",modes)
+mode=max(modes,key=modes.get)
+# leaf derivation candidates
+l0=leaves[0]
+cands={"bid|w":f'{l0["birth_id"]}|{l0["wallet"]}',"bid:w":f'{l0["birth_id"]}:{l0["wallet"]}',"bidw":l0["birth_id"]+l0["wallet"],"w|bid":f'{l0["wallet"]}|{l0["birth_id"]}',"w:bid":f'{l0["wallet"]}:{l0["birth_id"]}',
+ "json":json.dumps({"birth_id":l0["birth_id"],"wallet":l0["wallet"]}),"jsonc":json.dumps({"birth_id":l0["birth_id"],"wallet":l0["wallet"]},separators=(",",":"),sort_keys=True)}
+hit=[k for k,v in cands.items() if hashlib.sha256(v.encode()).hexdigest()==l0["leaf"] or hashlib.sha256(b"\x00"+v.encode()).hexdigest()==l0["leaf"]]
+print("LEAF_DERIVATION_MATCH:",hit or "none of",len(cands),"candidates")
+# integrity stats
+wc=collections.Counter(l["wallet"] for l in leaves); bc=collections.Counter(l["birth_id"] for l in leaves); lc=collections.Counter(l["leaf"] for l in leaves)
+print("dup wallets",sum(v>1 for v in wc.values()),"dup birth_ids",sum(v>1 for v in bc.values()),"dup leaves",sum(v>1 for v in lc.values()))
+depths=collections.Counter(len(proofs[l["wallet"]]) for l in leaves); print("proof depths",dict(depths))
+print("proof keys not in leaves",len(set(proofs)-set(wc)))
+# tamper tests
+import random; random.seed(1)
+fails=collections.Counter()
+for l in leaves:
+    p=proofs[l["wallet"]]
+    bad=l["leaf"][:-1]+("0" if l["leaf"][-1]!="0" else "1")
+    fails["flip_leaf_accepted"]+= fold(bad,p,mode)==root
+    if p:
+        q=[dict(s) for s in p]; q[0]["left"]=not q[0]["left"]
+        fails["swap_side_accepted"]+= fold(l["leaf"],q,mode)==root
+        fails["truncated_proof_accepted"]+= fold(l["leaf"],p[:-1],mode)==root
+    other=leaves[(leaves.index(l)+1)%len(leaves)]
+    fails["foreign_proof_accepted"]+= fold(l["leaf"],proofs[other["wallet"]],mode)==root
+print("TAMPER (want all 0):",dict(fails))
+# second-preimage: is internal node accepted as leaf? (no domain separation)
+p=proofs[leaves[0]["wallet"]]
+cur=bytes.fromhex(leaves[0]["leaf"]); s=p[0]; sib=bytes.fromhex(s["hash"])
+a,b=(sib,cur) if s["left"] else (cur,sib); internal=H(a+b).hex()
+print("SECOND_PREIMAGE internal-node-as-leaf accepted:",fold(internal,p[1:],mode)==root)
+# lineage consistency
+nodes=t["tree"]["nodes"]; print("tree.nodes type",type(nodes).__name__,len(nodes))
+lin_bad=0;gen_mis=0
+for x in t["lineage"]:
+    if x["path"][0]!=x["birth_id"] or x["path"][-1]!=x["root"]: lin_bad+=1
+    if len(x["path"])-1!=x["gen"]: gen_mis+=1
+print("lineage endpoint mismatches",lin_bad,"gen!=pathlen-1",gen_mis, "of",len(t["lineage"]))
+print("gens counts sum",sum(t["gens"].values()) if all(isinstance(v,int) for v in t["gens"].values()) else {k:len(v) for k,v in t["gens"].items()},"nodes",t["nodes"],"leaves",len(leaves),"roots",t["roots"])
+import datetime; print("at",datetime.datetime.utcfromtimestamp(t["at"]).isoformat()+"Z")
+EOF
+cd /work && python3 -I /work/scripts/merkle_uat.py /work/dl/i003/tree_pin.json 2>&1 | tee /work/out/i003_merkle_uat_$(date -u +%Y%m%dT%H%M%SZ).log | head -c 2800
+--- output
+/work/scripts/merkle_uat.py:58: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  import datetime; print("at",datetime.datetime.utcfromtimestamp(t["at"]).isoformat()+"Z")
+MODES ok/194: {'raw': 194, 'hex': 0, 'sorted': 0, 'raw01': 0}
+LEAF_DERIVATION_MATCH: ['bid:w'] 7 candidates
+dup wallets 0 dup birth_ids 0 dup leaves 0
+proof depths {8: 194}
+proof keys not in leaves 0
+TAMPER (want all 0): {'flip_leaf_accepted': 0, 'swap_side_accepted': 0, 'truncated_proof_accepted': 0, 'foreign_proof_accepted': 0}
+SECOND_PREIMAGE internal-node-as-leaf accepted: True
+tree.nodes type list 231
+lineage endpoint mismatches 0 gen!=pathlen-1 194 of 194
+gens counts sum 231 nodes 231 leaves 194 roots 127
+at 2026-11-24T00:57:16Z
+
+COMMAND #5, exit code 0, 0.7 s
+set -u
+cat > /work/scripts/uat2.py <<'EOF'
+import json,sys,hashlib,collections
+t=json.load(open(sys.argv[1]))
+L=t["leaves"]
+ok=sum(hashlib.sha256(f'{l["birth_id"]}:{l["wallet"]}'.encode()).hexdigest()==l["leaf"] for l in L)
+print("leaf=sha256(bid:wallet) ok",ok,"/",len(L))
+nodes=t["tree"]["nodes"]; edges=t["tree"]["edges"]
+print("node0",json.dumps(nodes[0])[:300]); print("edge0",json.dumps(edges[0])[:200])
+print("gens values sample",{k:(v[:2] if isinstance(v,list) else v) for k,v in t["gens"].items()})
+pl=collections.Counter((x["gen"],len(x["path"])) for x in t["lineage"]); print("(gen,pathlen) counts",dict(pl))
+leafids={l["birth_id"] for l in L}
+ids=[n.get("birth_id",n.get("id")) if isinstance(n,dict) else n for n in nodes]
+print("nodes not in leaves",len(set(ids)-leafids),"leaves not in nodes",len(leafids-set(ids)))
+print("components(nodes-edges)",len(nodes)-len(edges),"declared roots",t["roots"],"gen0 count",t["gens"]["0"] if not isinstance(t["gens"]["0"],list) else len(t["gens"]["0"]))
+EOF
+python3 -I /work/scripts/uat2.py /work/dl/i003/tree_pin.json 2>&1 | head -c 1600
+echo "== manifest vs real ab0c9a1 clone =="
+mkdir -p /work/dl/i003/gistclone && cd /work/dl/i003/gistclone
+git clone -q https://gist.github.com/6bc859e24401e5973961f4e51ff5cbc6.git g 2>&1 | tail -2
+cd g && git checkout -q ab0c9a1de62d5452f3123d29df868d9044368383 && git rev-parse HEAD^{tree}
+sha256sum /work/dl/i003/gist_latest_files/public-tree-ab0c9a1.manifest.json
+python3 -I - /work/dl/i003/gist_latest_files/public-tree-ab0c9a1.manifest.json . <<'EOF'
+import json,sys,hashlib,os
+m=json.load(open(sys.argv[1])); r=sys.argv[2]
+print("schema",m.get("schema"),"rev",m.get("revision"),"keys",list(m)[:8])
+E=m.get("files") or m.get("entries"); exp={e["path"]:e for e in E}
+obs={f for f in os.listdir(r) if not f.startswith(".")}
+bad=[n for n in exp if n in obs and hashlib.sha256(open(os.path.join(r,n),"rb").read()).hexdigest()!=exp[n]["sha256"]]
+print("manifest",len(exp),"checkout",len(obs),"missing",sorted(set(exp)-obs)[:5],"extra",sorted(obs-set(exp))[:5],"hash_mismatch",len(bad))
+EOF
+--- output
+leaf=sha256(bid:wallet) ok 194 / 194
+node0 {"id": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "parent": "fcd367d5-4bfc-43d7-b036-bd2d8d59d95a", "gen": 13, "wallet": "J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", "image": null, "at": 1794917440, "stale": true, "kids": 0, "launches": 2, "fees": 0}
+edge0 {"from": "fcd367d5-4bfc-43d7-b036-bd2d8d59d95a", "to": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "gen": 13}
+gens values sample {'0': 37, '1': 146, '2': 27, '13': 21}
+(gen,pathlen) counts {(13, 2): 19, (13, 1): 1, (13, 3): 1, (2, 2): 27, (1, 1): 146}
+nodes not in leaves 37 leaves not in nodes 0
+components(nodes-edges) 127 declared roots 127 gen0 count 37
+== manifest vs real ab0c9a1 clone ==
+9336617bf1ecaf94804e1d9fae52b58ef31441f2
+eefece4c2942bb2be399905563f08d6ab4434512c21729f6c348a1a5dc0bf16d  /work/dl/i003/gist_latest_files/public-tree-ab0c9a1.manifest.json
+schema public-gist-tree-sha256-v1 rev ab0c9a1de62d5452f3123d29df868d9044368383 keys ['file_count', 'files', 'gist_id', 'git_tree', 'revision', 'schema']
+manifest 57 checkout 57 missing [] extra [] hash_mismatch 0
+
+COMMAND #6, exit code 0, 0.1 s
+set -u
+cat > /work/scripts/uat3.py <<'EOF'
+import json,sys,collections
+t=json.load(open(sys.argv[1]))
+N=t["tree"]["nodes"]; ids={n["id"] for n in N}
+nop=[n for n in N if not n.get("parent")]; dang=[n for n in N if n.get("parent") and n["parent"] not in ids]
+print("no-parent",len(nop),"dangling-parent",len(dang),"sum",len(nop)+len(dang),"declared roots",t["roots"])
+print("dangling by gen",dict(collections.Counter(n["gen"] for n in dang)),"no-parent by gen",dict(collections.Counter(n["gen"] for n in nop)))
+print("gen0 nodes with wallet",sum(1 for n in N if n["gen"]==0 and n.get("wallet")))
+print("stale",dict(collections.Counter(n.get("stale") for n in N)),"image null",sum(n.get("image") is None for n in N))
+ats=sorted(n["at"] for n in N); print("node at range",ats[0],ats[-1],"tree at",t["at"],"nodes after tree.at",sum(a>t["at"] for a in ats))
+w=collections.Counter(n.get("wallet") for n in N if n.get("wallet")); print("distinct wallets",len(w),"reused",sum(v>1 for v in w.values()))
+json.dump([l["wallet"] for l in t["leaves"]],open("/work/dl/i003/wallets.json","w"))
+EOF
+python3 -I /work/scripts/uat3.py /work/dl/i003/tree_pin.json 2>&1 | head -c 1200
+echo "== solana.box sample (first 5 wallets) =="
+W=$(jq -c '.[0:5]' /work/dl/i003/wallets.json)
+curl -s -D /work/dl/i003/sol_hdr.txt http://solana.box -H 'content-type: application/json' \
+ -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getMultipleAccounts\",\"params\":[$W,{\"encoding\":\"base64\",\"dataSlice\":{\"offset\":0,\"length\":0}}]}" -o /work/dl/i003/sol.json
+grep -i -E '^HTTP|x-proxy-upstream' /work/dl/i003/sol_hdr.txt
+jq -c '.error // [.result.value[] | if .==null then null else {lamports,owner,executable} end]' /work/dl/i003/sol.json | head -c 800
+echo; echo "== pin's 194/194 claim text =="
+grep -l '194' /dev/null $(true) 2>/dev/null
+jq -r '.files | to_entries[] | select(.value.content|test("194/194")) | .key' /work/dl/i003/gist.json | head
+--- output
+no-parent 127 dangling-parent 0 sum 127 declared roots 127
+dangling by gen {} no-parent by gen {1: 90, 0: 37}
+gen0 nodes with wallet 0
+stale {True: 231} image null 58
+node at range 0 1794917440 tree at 1795481836 nodes after tree.at 0
+distinct wallets 194 reused 0
+== solana.box sample (first 5 wallets) ==
+HTTP/1.1 200 X
+x-proxy-upstream: own-node
+[{"lamports":650312,"owner":"11111111111111111111111111111111","executable":false},{"lamports":653810,"owner":"11111111111111111111111111111111","executable":false},{"lamports":653915,"owner":"11111111111111111111111111111111","executable":false},{"lamports":654283,"owner":"11111111111111111111111111111111","executable":false},{"lamports":379779048,"owner":"11111111111111111111111111111111","executable":false}]
+
+== pin's 194/194 claim text ==
+01_prose_openai.md
+capability-cube-openai.md
+composition-evidence-openai.md
+expanded-capabilities.md
+expanded-capabilities.tex
+hopes-fears.md
+
+COMMAND #7, exit code 0, 0.2 s
+set -u
+cd /work/dl/i003
+for r in "0:100" "100:194"; do
+  W=$(jq -c ".[$r]" wallets.json)
+  curl -s -D hdr_$r.txt http://solana.box -H 'content-type: application/json' \
+   -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getMultipleAccounts\",\"params\":[$W,{\"encoding\":\"base64\",\"dataSlice\":{\"offset\":0,\"length\":0}}]}" -o "sol_$r.json"
+  echo "batch $r upstream=$(grep -i x-proxy-upstream hdr_$r.txt | tr -d '\r' | cut -d' ' -f2) slot=$(jq -r '.result.context.slot // .error' sol_$r.json)"
+done
+jq -s '[.[].result.value[]] | {n:length, null:map(select(.==null))|length, sys:map(select(.!=null and .owner=="11111111111111111111111111111111"))|length, zero_lamports_or_rentonly_lt_1e6:map(select(.!=null and .lamports<1000000))|length}' sol_0:100.json sol_100:194.json
+python3 -I -c '
+import json,sys,collections
+t=json.load(open(sys.argv[1])); N=t["tree"]["nodes"]
+z=[n for n in N if n["at"]==0]; print("nodes at=0:",len(z),"by gen",dict(collections.Counter(n["gen"] for n in z)),"with wallet",sum(bool(n.get("wallet")) for n in z))
+' tree_pin.json
+echo "== claim text in pin =="
+for f in hopes-fears.md expanded-capabilities.md composition-evidence-openai.md; do
+  jq -r --arg f "$f" '.files[$f].content' gist.json > "c_$f"
+  echo "-- $f"; grep -n -iE '194/194|identity.distinct|zero live|offline|third.party|continuous' "c_$f" | cut -c1-260 | head -6
+done
+--- output
+batch 0:100 upstream=own-node slot=487233181
+batch 100:194 upstream=own-node slot=487233181
+{
+  "n": 194,
+  "null": 115,
+  "sys": 79,
+  "zero_lamports_or_rentonly_lt_1e6": 12
+}
+nodes at=0: 37 by gen {0: 37} with wallet 0
+== claim text in pin ==
+-- hopes-fears.md
+57:  D["D: offline OS, local AI"] --> H2["H2: operate through outages"]
+90:- **D, offline OS and local AI:** [holoio-userland](https://github.com/staccDOTsol/holoio-userland/tree/e72695adaaaf). Boots a local model with no network and signs what it does. By GitHub's clock HoloIO opened on December 17 at `01:14:57Z` (commit #1 `a4e5
+94:- **H, replication:** owner-local independent replay across three passive replicas: a signed checkpoint and ten signed updates, 7,790 real events in all, the last update alone 4,056 events, 12,252 row changes and 18 artifacts. All 27 logical table hashes ma
+117:- **F1, models stolen or altered:** partial. Public [birth-image runtime](https://github.com/staccDOTsol/birth-image-runtime/tree/d2f0841ef3a1458d67acc1a290e87a5e4b5a1856) and the protection catalog/run gate document image integrity, confidential-compute b
+134:See [expanded-capabilities.md](expanded-capabilities.md), [expanded-capabilities.tex](expanded-capabilities.tex), and [expanded-capabilities.mmd](expanded-capabilities.mmd). New public evidence: [Composer-rescue](https://github.com/staccDOTsol/the-composer
+-- expanded-capabilities.md
+55:| Q F5 | open, because the public node was gone | 2. The offline weight check never needed that node (note Dec 25 rerun log unpublished) |
+63:Public evidence independently recomputed. [Pinned tree](https://github.com/staccDOTsol/birth-image-runtime/blob/d2f0841ef3a1458d67acc1a290e87a5e4b5a1856/tree.json), snapshot `2026-11-24T00:57:16Z` (post-memo): 194/194 Merkle inclusion paths agree with its p
+75:[Pinned EVM mainnet observations](https://github.com/staccDOTsol/triple-node/blob/a8efa2429f97a4afbe44797623f50fbedb96a7b6/evm-mainnet-demo.json): three recorded finalized-tag public RPC observations; independently recomputed SHA-256 of the actual batch byt
+90:Owner-local aggregate: Dec 25 UTC eight concurrent claims for one real task, 1 success / 7 conflicts; stale holder and wrong generation rejected. Three passive replicas replayed a signed checkpoint and ten signed updates, 7,790 actual canonical events in al
+102:HoloIO supplies a separate OpenAI-compatible live-interface evidence trail, beyond the offline operating system. Triple Node, ZeroKnows, Qwencoin, Pinky, NOCA and Cairn expose different parts of the same system: independent verification, local capacity, me
+-- composition-evidence-openai.md
+8:- **Preventative iteration:** REVIEW initially records 21 bodies, five with repairs, 38 distinct repair stems and zero of five parent-child edges sharing a learned stem. It records one individual recovering a blocked operation. Later, it reports an actual in
+9:- **Economic reality and negative evidence:** the reported November 8 paper mark 4.21 SOL contrasted with realizable 1.57 SOL; endowments and inter-agent transfers are not earnings. Independent profitability, durable external wake, continual full-fleet liven
+23:| Remove the registry, dashboard or beacon | A child can name any image, any member can serve the board, and membership proofs verify offline. | 194 of 194 inclusion proofs recomputed without any of those servers. |
+
+COMMAND #8, exit code 0, 0.1 s
+set -u
+cd /work/out
+TS=$(date -u +%Y%m%dT%H%M%SZ)
+cp /work/dl/i003/sol_0:100.json "i003_solana_getMultipleAccounts_0-100_slot487233181.json"
+cp /work/dl/i003/sol_100:194.json "i003_solana_getMultipleAccounts_100-194_slot487233181.json"
+cp /work/scripts/merkle_uat.py /work/scripts/uat2.py /work/scripts/uat3.py .
+python3 -I - /work/dl/i003/wallets.json /work/dl/i003/sol_0:100.json /work/dl/i003/sol_100:194.json > i003_wallet_status.csv <<'EOF'
+import json,sys
+w=json.load(open(sys.argv[1])); v=json.load(open(sys.argv[2]))["result"]["value"]+json.load(open(sys.argv[3]))["result"]["value"]
+print("wallet,exists,lamports,owner")
+for a,x in zip(w,v): print(f'{a},{x is not None},{x["lamports"] if x else ""},{x["owner"] if x else ""}')
+EOF
+cat > i003_miss_list.md <<EOF
+# i003 Adversarial UAT, K-F5 (proj_1196), run ${TS}
+Target: tree.json @ staccDOTsol/birth-image-runtime d2f0841e (sha256 10df7593...3da1, 283846 B). Gist pin 43247b0c; gist HEAD is now 88b930c9 (60 files).
+Repro: python3 -I merkle_uat.py tree.json ; python3 -I uat2.py tree.json ; python3 -I uat3.py tree.json
+
+## Holds
+- 194/194 inclusion proofs fold to the root. Scheme: sha256(L||R), depth 8. Leaf = sha256("birth_id:wallet"), 194/194.
+- Tamper rejection: 0/194 accepted for each of flipped leaf, swapped side, truncated proof, and foreign proof.
+- The gist manifest public-tree-ab0c9a1 (sha256 eefece4c...) matches a real clone at ab0c9a1: 57/57 files, 0 mismatches.
+
+## Misses
+1. No domain separation between leaves and internal nodes. An internal node passed as a "leaf" with the shortened proof is ACCEPTED (second-preimage class). Fix: hash leaves as H(0x00||data) and nodes as H(0x01||L||R), and have the verifier check that proof length equals the depth.
+2. Identity-distinctness is not shown by the tree. 115/194 leaf wallets return null (no account) on mainnet at slot 487233181 (own-node). 79/194 exist, all System-owned, and 12 hold under 0.001 SOL. Inclusion proves only that a string was committed, not that a live or distinct identity exists. Fix: publish a per-wallet existence/signature check with its slot, and keep the nulls as negatives.
+3. The "gen" field does not mean depth: gen equals path length minus 1 in 0/194 lineage entries. For example, gen 13 appears with path length 1, 2 and 3. Fix: define gen in the schema, or compute it.
+4. Staleness: all 231/231 nodes have stale=true, 58 have image=null, and 37 gen-0 roots have at=0. tree.at is 2026-11-24T00:57:16Z, and the repo has had no commits since 2026-12-17. This is a static snapshot. There is no continuous or third-party availability check, which the row baseline asks for.
+5. Single vendor coupling: the tree, proofs and manifests are hosted only on GitHub (repo and gist). There is no signature; the md says "unsigned". There is no independent mirror and no CI run. Tier-3 is unmet.
+6. Self-reference and drift: 194/194 is restated in six gist files (01_prose_openai, capability-cube-openai, composition-evidence-openai, expanded-capabilities.md/.tex, hopes-fears) from one owner-produced artifact. The pinned revision 43247b0c is also 10 revisions behind the gist HEAD.
+EOF
+sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS
+sha256sum -c SHA256SUMS | grep -c ': OK'; ls | wc -l
+awk -F, 'NR>1{c[$2]++}END{for(k in c)print k,c[k]}' i003_wallet_status.csv
+--- output
+8
+9
+True 79
+False 115
+
+FILE out/SHA256SUMS: saved as i003_evidence/20261229T024406Z-SHA256SUMS, 752 bytes, sha256 426c69154247f23730e7c0617cdc8418a4622d573a9f7df0b94324f71399e897
+a91372dd9dfb139fcb4d069e198c250aa56cc527ffa80550635b24a665aaad11  i003_merkle_uat_20261229T024224Z.log
+5650a632c105d4db18f049f9c66e19aa9e3008d2fe3a1f489ebc59182a288ac9  i003_miss_list.md
+6a88d7338837137650bb88f942eee1b4b2210ac5327f299dbc41651059b0ede0  i003_solana_getMultipleAccounts_0-100_slot487233181.json
+f26182f0e319d052526296346872322bb711c19df1a91ab6de3e52b7a610dfb1  i003_solana_getMultipleAccounts_100-194_slot487233181.json
+b27a00d5ab61567cdd622c2ca192aa52c3e257e30c390c597adac9ae4b646ab9  i003_wallet_status.csv
+acd69f9a0fca73f3332cb6d512b38ffa0ff32445d362270c74b010d4d7327c84  merkle_uat.py
+289a9ff39881ae3d54529ae6c7a461ec44f2f58937dc5bb6ef08eb43d64bc0a0  uat2.py
+1799e300e95dd6332c8213a1985a20e72c8dc550b9b91eb2bafdc9ab6d1f60ab  uat3.py
+
+
+FILE out/i003_merkle_uat_20261229T024224Z.log: saved as i003_evidence/20261229T024406Z-i003_merkle_uat_20261229T024224Z.log, 898 bytes, sha256 a91372dd9dfb139fcb4d069e198c250aa56cc527ffa80550635b24a665aaad11
+/work/scripts/merkle_uat.py:58: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  import datetime; print("at",datetime.datetime.utcfromtimestamp(t["at"]).isoformat()+"Z")
+MODES ok/194: {'raw': 194, 'hex': 0, 'sorted': 0, 'raw01': 0}
+LEAF_DERIVATION_MATCH: ['bid:w'] 7 candidates
+dup wallets 0 dup birth_ids 0 dup leaves 0
+proof depths {8: 194}
+proof keys not in leaves 0
+TAMPER (want all 0): {'flip_leaf_accepted': 0, 'swap_side_accepted': 0, 'truncated_proof_accepted': 0, 'foreign_proof_accepted': 0}
+SECOND_PREIMAGE internal-node-as-leaf accepted: True
+tree.nodes type list 231
+lineage endpoint mismatches 0 gen!=pathlen-1 194 of 194
+gens counts sum 231 nodes 231 leaves 194 roots 127
+at 2026-11-24T00:57:16Z
+
+
+FILE out/i003_miss_list.md: saved as i003_evidence/20261229T024406Z-i003_miss_list.md, 2370 bytes, sha256 5650a632c105d4db18f049f9c66e19aa9e3008d2fe3a1f489ebc59182a288ac9
+# i003 Adversarial UAT, K-F5 (proj_1196), run 20261229T024336Z
+Target: tree.json @ staccDOTsol/birth-image-runtime d2f0841e (sha256 10df7593...3da1, 283846 B). Gist pin 43247b0c; gist HEAD is now 88b930c9 (60 files).
+Repro: python3 -I merkle_uat.py tree.json ; python3 -I uat2.py tree.json ; python3 -I uat3.py tree.json
+
+## Holds
+- 194/194 inclusion proofs fold to the root. Scheme: sha256(L||R), depth 8. Leaf = sha256("birth_id:wallet"), 194/194.
+- Tamper rejection: 0/194 accepted for each of flipped leaf, swapped side, truncated proof, and foreign proof.
+- The gist manifest public-tree-ab0c9a1 (sha256 eefece4c...) matches a real clone at ab0c9a1: 57/57 files, 0 mismatches.
+
+## Misses
+1. No domain separation between leaves and internal nodes. An internal node passed as a "leaf" with the shortened proof is ACCEPTED (second-preimage class). Fix: hash leaves as H(0x00||data) and nodes as H(0x01||L||R), and have the verifier check that proof length equals the depth.
+2. Identity-distinctness is not shown by the tree. 115/194 leaf wallets return null (no account) on mainnet at slot 487233181 (own-node). 79/194 exist, all System-owned, and 12 hold under 0.001 SOL. Inclusion proves only that a string was committed, not that a live or distinct identity exists. Fix: publish a per-wallet existence/signature check with its slot, and keep the nulls as negatives.
+3. The "gen" field does not mean depth: gen equals path length minus 1 in 0/194 lineage entries. For example, gen 13 appears with path length 1, 2 and 3. Fix: define gen in the schema, or compute it.
+4. Staleness: all 231/231 nodes have stale=true, 58 have image=null, and 37 gen-0 roots have at=0. tree.at is 2026-11-24T00:57:16Z, and the repo has had no commits since 2026-12-17. This is a static snapshot. There is no continuous or third-party availability check, which the row baseline asks for.
+5. Single vendor coupling: the tree, proofs and manifests are hosted only on GitHub (repo and gist). There is no signature; the md says "unsigned". There is no independent mirror and no CI run. Tier-3 is unmet.
+6. Self-reference and drift: 194/194 is restated in six gist files (01_prose_openai, capability-cube-openai, composition-evidence-openai, expanded-capabilities.md/.tex, hopes-fears) from one owner-produced artifact. The pinned revision 43247b0c is also 10 revisions behind the gist HEAD.
+
+
+FILE out/i003_solana_getMultipleAccounts_0-100_slot487233181.json: saved as i003_evidence/20261229T024406Z-i003_solana_getMultipleAccounts_0-100_slot487233181.json, 8630 bytes, sha256 6a88d7338837137650bb88f942eee1b4b2210ac5327f299dbc41651059b0ede0
+{"jsonrpc":"2.0","result":{"context":{"apiVersion":"5.0.0-alpha.1","slot":487233181},"value":[{"data":["","base64"],"executable":false,"lamports":650312,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":653810,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":653915,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":654283,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":379779048,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":351034335,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":354770008,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":387986099,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":361696882,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":242036451,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":360957895,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":267551183,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":291673822,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":338368804,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":263452133,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":111172886,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":1955000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":2960000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":15939831,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,{"data":["","base64"],"executable":false,"lamports":60000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,{"data":["","base64"],"executable":false,"lamports":279380678,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":346059189,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":376642905,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":346476550,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":376642905,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":93626365,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":64563656,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":64563656,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":64563656,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":64563656,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":25475940,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,{"data":["","base64"],"executable":false,"lamports":27696654,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":35469551,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":35469551,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":49995000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":100000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":120000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":6506560,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":100000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":100000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":140000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":140000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":120000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":120000000,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":342567199,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":125011650,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":125011650,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":125011650,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":93626365,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":93626365,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":93626365,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":80782225,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":64563656,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":25475940,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":25475940,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":25475940,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0}]},"id":1}
+
+
+FILE out/i003_solana_getMultipleAccounts_100-194_slot487233181.json: saved as i003_evidence/20261229T024406Z-i003_solana_getMultipleAccounts_100-194_slot487233181.json, 3844 bytes, sha256 f26182f0e319d052526296346872322bb711c19df1a91ab6de3e52b7a610dfb1
+{"jsonrpc":"2.0","result":{"context":{"apiVersion":"5.0.0-alpha.1","slot":487233181},"value":[{"data":["","base64"],"executable":false,"lamports":25475940,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,{"data":["","base64"],"executable":false,"lamports":8953904,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":35469551,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,{"data":["","base64"],"executable":false,"lamports":5708798,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":654671,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":652401,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":652837,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":651959,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":651842,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":654439,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":652101,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":1220690,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":6811108,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":332232410,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":268022115,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":3392803,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":653760,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":92840708,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,{"data":["","base64"],"executable":false,"lamports":88359633,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,{"data":["","base64"],"executable":false,"lamports":158238544,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,{"data":["","base64"],"executable":false,"lamports":21526218,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,{"data":["","base64"],"executable":false,"lamports":7899877,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},{"data":["","base64"],"executable":false,"lamports":45422337,"owner":"11111111111111111111111111111111","rentEpoch":18446744073709551615,"space":0},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"id":1}
+
+
+FILE out/i003_wallet_status.csv: saved as i003_evidence/20261229T024406Z-i003_wallet_status.csv, 13380 bytes, sha256 b27a00d5ab61567cdd622c2ca192aa52c3e257e30c390c597adac9ae4b646ab9
+wallet,exists,lamports,owner
+J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z,True,650312,11111111111111111111111111111111
+HMaPxvJ61q17evP6ysFiTG1NgFhFRS224mKmoL9kJjqA,True,653810,11111111111111111111111111111111
+9WwDhsovt6fa3E28KiBWRzwftyrPSM6ETjzsjj7sbmy,True,653915,11111111111111111111111111111111
+7z8AahB4ip4ckUF1WLhq3Zyu1dCwph7PdUvrxaQJjaPT,True,654283,11111111111111111111111111111111
+95JovM8TBVKDFwuyH1GagF7JpBu7oFL1arKa11wJBVJq,True,379779048,11111111111111111111111111111111
+A3X1DhkUTCVzUA1TriLZQiSKLJYBemaUQoLMJr3wby3M,True,351034335,11111111111111111111111111111111
+4Z5imVdKfkNtFWTtLDx1SDzqR4Srxd5mUUqbQpbgcJYD,True,354770008,11111111111111111111111111111111
+AZ98xNdbLL1sfVoksHMiYsgQMYnuu8V3BHzg7b9Cwyfd,True,387986099,11111111111111111111111111111111
+7tL9aueWyPUHi8gCCCR2bpQtMmb5TZEC7SKM1NRjYjSq,True,361696882,11111111111111111111111111111111
+BxRXwGSv4jRySR5m47squWoeg8dfoXcEsGtGAqvTTgS2,True,242036451,11111111111111111111111111111111
+sFZAWQw4ADZCj1Ga6dkazkgXWFkYPuj32R6WhnxciKW,True,360957895,11111111111111111111111111111111
+7odEycs9KnR3DK1EGxhZ5Ha2aZnqH4o6pDbBXSqjXRzj,True,267551183,11111111111111111111111111111111
+ELwRfuNf5DDYfSVzMMksYocjqqJLvt9VozLKn9naBVB,True,291673822,11111111111111111111111111111111
+562x5tN18KcBYKauvuUvtyc3L4eKziZS3ZzUPJWNWU8r,True,338368804,11111111111111111111111111111111
+5DDFojvYhpSh7B7nvX8xkQZFN1kHoiqRiuKM5tEVmCNZ,True,263452133,11111111111111111111111111111111
+41ACiQ4mUNyWWjqU4B99UbeXfHLRkxM38TSF1aQfmWwQ,True,111172886,11111111111111111111111111111111
+7kzwytV1Hyoe81N9na3ebAt1E96iSuiAmRgEQ9s5F6Xr,True,1955000,11111111111111111111111111111111
+8EACkMzYhzkPiqpwYJQ6L6eAQA52o6udnEkC8o4DzVrz,True,2960000,11111111111111111111111111111111
+FPgVeAdyZj5ymfeDJD8418AoqxsftUYX7sHHk16NoMyT,True,15939831,11111111111111111111111111111111
+EYBPW56cE8N7qCiXzA7iWedUufYVPkjzBsuvWcUzCJFD,False,,
+7EcZK6BaBV2xPu5UZ5Uqj32LBksB4RNA8cA7URZuNx9Q,True,60000000,11111111111111111111111111111111
+EJeLz8H4yq8wTANGxoc8GXMrmoQQMk8ozr9ggCdSYf22,False,,
+PsGjGA28Ns7LHW7ft4NMEmPheDk7bh1EBbjpZ6AhEzu,False,,
+G9z9GZH3VcPHKDV7sr9tiomFjXcioBJGFEWd1HJrBiU5,False,,
+5dApiRGiXmVk25FxNNcQiBq2pHqD8vojR4u8Ziif4Hn6,False,,
+8cWdHoYcWAEPypsvTSZ2qCMPgKgQ19hZqxz7Gu96NEFF,True,279380678,11111111111111111111111111111111
+Xt6d6VmRshFMQhPHy6dDf8sdbhS8aDZr9pd5FPRmrXG,True,346059189,11111111111111111111111111111111
+6iKxYvqfRi6qFaRcwAfTJXn4AMLtJVnFfdh5zt6fnBC4,True,376642905,11111111111111111111111111111111
+DHRu6bwMszBJpossiDuxpFUG1xbyFjVz7h3uNmqJLtNd,True,346476550,11111111111111111111111111111111
+57CaV6ZKghHdssNp4ErCJvmx7uHFHEUL8XSfxpoUceD,True,376642905,11111111111111111111111111111111
+C787bdafyLQ9Y6nzyRzTBfy2dbtqyXnMcH8Wp16g3K1M,True,93626365,11111111111111111111111111111111
+BQK6gqSe3csqkAopban6Uyxkp8hzip4BHjXNQWGJi8rB,True,64563656,11111111111111111111111111111111
+aEdMkw87pieaXfvYmhdBJRqEWMvgRot2hcteeLzYasK,True,64563656,11111111111111111111111111111111
+AureH2SyJTSyM8QW2zGxeMMWG3uKqnjcWk8YwViBqr7j,True,64563656,11111111111111111111111111111111
+8sZBLNGDC8mnoU14CMfHnXAxfTq5MqdtLeaPbSbNMYLk,True,64563656,11111111111111111111111111111111
+D3jyAsT9sdK7zUDUaA8MuDLGu7CUKKYttV5oJ17jsyFc,True,25475940,11111111111111111111111111111111
+FGgqfPykFv9vAW4unMfs1pxLqkAjQmzgf2e7nBhYXKbt,False,,
+3BoPQa6DzLpC58kqXNz8MaWnC8mhDyFNcMhR23jxCHZP,False,,
+FBF1DXYZqqotU5Hxr9WDfcCtU8GUJccjsWsd31pXQusG,True,27696654,11111111111111111111111111111111
+9o2FtRWmJirrXerxtj4oDoFjwryX12djkHtc13KfuGJK,True,35469551,11111111111111111111111111111111
+B2qETh89BoxtyyfJtugoR8F6qMqvxuiBfaMBb7WDvkok,True,35469551,11111111111111111111111111111111
+8fCV2uMHXdjahx925hFTPRzxu9sY2PmajabkHk7bCcTg,False,,
+4gFftmp6YpYvPfSVriBSfytHyudHAaF9TeNdqryUDrAD,False,,
+9q2z76nx38craR58uHdMtdpxie486VipcsQQyL4ZQDMG,False,,
+CcQs3o2u7oJJNBH65nNPqw4Np4rvD77pfxHZsrCbpFz5,False,,
+BP1z52ZNoGa2MKwr4VJHJRm5NartP3ToTvb3hSRqVkTm,False,,
+9ohYamcWR3TwSnon7JcBwNGYseC2n9jgLcw7Khv3h58W,False,,
+7TKT18pHSckfMddh5bnproMkhKYYV3qNMgWqGt3ueLpa,True,49995000,11111111111111111111111111111111
+3zkzLxPqMXfsDqae7d1VjfQjLPXzUeEQG8npniHAXLwU,False,,
+BdTJ2ouxWgQFHPc1CGAUx64eXZoM3kXjf4nh1Bim7bwk,False,,
+4GBDPUhznXc5AGhSMUPo161AjUfd2Uzkd3ndKEg3c2bs,False,,
+EiLiFGdvFXsYPZQib18ropqdKS9Yd7QhaYYP4c34Pn5R,False,,
+5A4hatX9LiBU1b1E1R5kjYGZ9s8TmkAqxPF9KScXMd53,False,,
+DMfEfra74Ak6PwvsAooWi3DE3vb9TGqAnBdPe4446DRg,False,,
+284dJu3dZdU4qqDLqd3zyBfdKz8vRvPS8GMjuZP6HBEp,True,100000000,11111111111111111111111111111111
+5YTzuB7H7CcPQiuVUgSt6Ud9pE7dym7dJgP1B8StUgRq,True,120000000,11111111111111111111111111111111
+8cMSiEKKuWLehoUygUpPjNCq7vSX6HZQ5e6mnnBWJU74,False,,
+99XVgWVWHMEwFrwwRRtaPH5PJFEg6UsDFUGC7MgYuU67,False,,
+HzifwnRczcx66HAowXsky1Dt3tMjj5pupAdZhh9d6yzp,False,,
+Ci3uE6ZSUEzFuwj5UXkMsFoQzTft3NhHB5aDET17krUL,False,,
+EpaGcjrSn4HeP2Dd7rJfQvKrwWX5hQtutEAtEVamcpBj,False,,
+6F9zbGxudAQFSs9j4PTcBF46L23tDtgjLEhXYm517bEF,False,,
+FQPekudh4Q3pFFvGtEDjUNPT3cLuSDin2dsnvWSqNpz5,False,,
+8PsZXcCfBzVrLM2YjbQcytfv5yiHL1eb7AtwJgAinc4H,False,,
+2fE1irPfyXRjmXecAaW6CBrW1rnmJEhR5B1wAKAuBaNJ,False,,
+5SUTd7iL14eSiBL9BRzfFss7donuYULXEUZPEdfzn8M7,False,,
+Da1kfS3QmSteMpy3zAjDf35HTMeHr1HEPEyB32c8LF3Y,False,,
+9hY5t89E6KWWHNEUVUnSd6fHP9J7xFEF2fsu9KQzkEKp,False,,
+Bq2rnpmH3HzPGbQPcKoNNAaFCJ4C46UVBZgyK7rgofGW,False,,
+B8McVXZ4TwmDaVyX41DzB2JxsrUPLyYckx3cq3Cxg5qQ,False,,
+HHRnekFioJyP3AwXA5mNveyzxP5GZve8BkbUScWpqokp,False,,
+C5rK4d8Lgnvz44hoDsXnsoVMb9CRKU2AvqDN9oai8CeN,False,,
+CP69yfBB8zkx9e6yD4idyuiTwe58JFauQu4cLU6m5rRq,False,,
+HxZUyH7QFBP3EbSfvHr6557biUhw4osQksn4SuhCdqcB,True,6506560,11111111111111111111111111111111
+7uowAZZ8URvxhuwTcKaEbnVyDTaRgtRErN2smsTiWfwW,False,,
+2XtBBAnV3uYysFnMSs7HJstEjgYJzF5JRp3uGyBiTMeV,False,,
+AZ18QUHJA8FeuNUkZDmxvYEAheayUN4df3MNxdwkEz8L,False,,
+3F6AtA87Urr9NMUiEw3oqXiDhtFTwL88aLQsYjb2kUKr,False,,
+DDnL3cshz8fEXaUEDMA7nDkQcibQTDoCq13MWDSgJZBM,False,,
+CQqmTqaWY3WHVMaYiLPSoU7Yu2RcQveXCT6Jb6Q7SJdV,False,,
+W2hwXwDkBKtNgFtTDt56bgmC5wbtFuVxdCYfwTKo5bi,False,,
+BQvHPPQaCuJ96LBLtnmTdkTZoZTAR2SURTnEy9JRCZAi,False,,
+EQfAbrCNZGrNBTYszj2QnajttsfoHJeRBUnXXqYaSYnD,True,100000000,11111111111111111111111111111111
+EQBPJbv718GfwgLReYsEQ2xkHR3p9mAtzZCkeKMjH2Ko,True,100000000,11111111111111111111111111111111
+DMCA54D6BBsasFFX8s1LkzdbnPMVqshyGhyLz3YRzYu1,True,140000000,11111111111111111111111111111111
+2xMkFdRC6HpwPWhchaNpDoRCLCp9reQDbXzpJ22TXEjL,True,140000000,11111111111111111111111111111111
+E4KM2bsAANVFUMpjMhLseYRA4gzsaZUHg7ajPRoLUrW6,True,120000000,11111111111111111111111111111111
+C1XSMRiPBydhRNHveryaMUy62PFfD66CqzF3w9zPBe6a,True,120000000,11111111111111111111111111111111
+HtB1HRp1urGxed9nesueCsNbKFD51FN6sWBWA1f7RfAb,True,342567199,11111111111111111111111111111111
+797xscAr3zGjMaQYFKidGVtob5yJtMyHsyTNcQxj5sJ9,True,125011650,11111111111111111111111111111111
+By1cBzWBjabcNwHVHhT5ngENwNufMH5qKYYSB7WKUJWk,True,125011650,11111111111111111111111111111111
+ATqhLK98N2pe3vVHtcp9uPM2HA15gfvAXxR8UAGFpV8g,True,125011650,11111111111111111111111111111111
+4wciDEGsuzFEmsecAKB6f9z1vsyEd1qWgEpnLfnW1VBV,True,93626365,11111111111111111111111111111111
+4ySXsQfPDzqBuHCKUCWNUTnH29qkqRuAid7pW6btNDER,True,93626365,11111111111111111111111111111111
+39qj6dzvnXBkaSfkaxFX6cLeqeb5TrNmzZLhP7Wu7zh9,True,93626365,11111111111111111111111111111111
+8w4g75Tw6xjAmAPgGfdFNm8PGGQgYURvUoWzo2Lx3ssR,True,80782225,11111111111111111111111111111111
+3cDiTohbfvE1npuznYMe4MFzGoYSfWnoPwdXhJ4xGKRk,True,64563656,11111111111111111111111111111111
+9VzxjSBRMU6y1aPjWHmkvYp1xKNjv5rz2x1btDDC4kpq,True,25475940,11111111111111111111111111111111
+2uyGZqAaqgevPG5R9CUwnYecMU3KfCXikDTDP1msk9j8,True,25475940,11111111111111111111111111111111
+DdshrCBYncVbPMvbubiaKViYvXEJAxTPs6rxVvBdy1cy,True,25475940,11111111111111111111111111111111
+3hC1Q1wZbsbi5q81xwTF9SVhSMysfopEVkbLGLHpiFcg,True,25475940,11111111111111111111111111111111
+ApSsrUDaZ5AfvFyAvqVYjWRkdyKq2ACiXQvX4K8R8DWJ,False,,
+Hk6QaDKdpi4di5ukfpNiCMB1xvtzSfZbnbG7UbHFBvzY,False,,
+5w6UxSnw3AC5X13eCS5MUaQcw8qVPfPivUE5QyByXTCr,True,8953904,11111111111111111111111111111111
+4ih4CB2GFdEq2z1CGw3aEwfJe7G7NbRWAyydY29cDQHC,True,35469551,11111111111111111111111111111111
+AqHVh6cNAKyH1vdAVkBeLwXNgWKoPw6xpAvgxcjUi9cG,False,,
+29PWQzh6SEUxQ1Z2WmgTp5RN69YVRM3PerVHYPyXfRPK,False,,
+CW1kuFBLRavcCBvDme4UdKLKExvzA3rENTKJpksScDdj,False,,
+5QS9E9FDnvEoACJY9guxnzd4ruYdS7cam2wQ9wx8MkiR,False,,
+37GEzjoeswgwx1Ee8YDv8Z2ZT5HCoibX6AtLC95ayduE,True,5708798,11111111111111111111111111111111
+7k5v6ZjfAsCcc2vsup5U3mhMhZSDWbfRF6oZ98y1FDia,True,654671,11111111111111111111111111111111
+5876QcADFLSnZ5uR7jWAzRZbt6ky5HaomPaaeDZAoX7d,True,652401,11111111111111111111111111111111
+6miKMcBfcTbYCXHp7A1vWdpvPy6AFjeLLfpwsdB1n8Pj,True,652837,11111111111111111111111111111111
+AadB7DmL7hgFJD8vuRoUUCpzfNqos3wggckCXxN6bLzg,True,651959,11111111111111111111111111111111
+FHosEXfXvumiXQrpQ86r4Co1cQb4GjBnTmDbZaMuebSr,True,651842,11111111111111111111111111111111
+Agx6KWyMkTKLVtjuJHeDm4a4pRSUX7K2mJcH4Axco2ks,True,654439,11111111111111111111111111111111
+4du1evXG19Zh7rBxCFTKVTKKaSsTWterg32P4CGfk2Jj,True,652101,11111111111111111111111111111111
+2JWsU7kxc39En6ixu3gAv2mzzpxjnDL4jv3YZaALhgUN,False,,
+baiTkKrArhHyMhVL8d4A23XELdTfjfoptWdd9EmQz6W,False,,
+ErofQUTgTpQs3QWdgKLxLYh3Usq3R3vvsu8FeUzpkeaZ,False,,
+5ZGff9VpopsSgb3ofoQSQAkjacCRmFoqpnKhh6J9ojyL,False,,
+J9tdHNPVcNusJterZqfe7T9rHKDgESW2g9UBjAMjL762,False,,
+AQNqrvFMgdez9Za7EHkjVGcUzgrVdUKZR8QfyWTVotQb,False,,
+8yk87kHgwofV7aSGDtB7mCLGHnDboe415rZ3rby7DVyj,False,,
+2pSfQVh9RXAU9QgbMpndoyCoDUQ9BZgmfSMFvKm7v49Z,False,,
+FwVZzGUp1rEe5z7R4p9K7DBUhSE1nChN6s4mQV6yVq6e,False,,
+7Zy9hUzfJNHW34KPqfQNreVGhgpz8qx9HauKamg3medf,False,,
+DYNANhPZqzDRMhq8CpoFnfsMrqP3cdno2b7LHWmR8pQ9,False,,
+CNVUebBeQ8naLVQUDPVXPw6N6JLuNQwCDwWzt51riRKY,False,,
+E59HGL4SWaq8mDaxvy4FLUdDhcorCL4jq1X1cNta6g29,False,,
+4LecgfESY3JrbjWTxKbbSkVfKE8VrNpvx7DG4QaeHKZg,False,,
+GDhZBaa36fpiC8CkQ3Lg2jF2NZ3XG2htzEGKK1D9hMVU,False,,
+2AR7ZMR7aocWEBPsFMqFEbEbDAQkRJYzVsgvb2Zg3ZeL,False,,
+F63WaaJPji19AZFYkUMcd4BunSkeWxtUoxiyM1jj7oSQ,False,,
+D6EfA95krjonzdaZZ6HAxghELNxpiQQyFLhoutv4zSa,False,,
+3B3uCc2NQQ1n4siffbdqokw4N1RCnUtvv355JVeSAhba,False,,
+4TWGqWLGf42vb4B2hinn2fwmmXnpY349475Jb7gzZwTx,False,,
+AWJFmXL7eifhCD7BqZRMg6VgUN9t6U3fS5xfSZrr2mPQ,False,,
+EgckAUP9rVD6zL1aBpeswDSRt3APRx98jHREEyuJUtKG,False,,
+6834x9yFhpy1TJAYnEke5K7vrXzGMJyN5HfVdpgkYbRP,False,,
+BBYnLuwNWrMNrEwcgSmwDkZn6pRgYeGETpVd2snHq35E,False,,
+HPNyjizueuBssE8guarct5ErSrzi3i2kdF6aqvYiPRYo,False,,
+FJfJ9GrAJ2gfUkawhUHYRuJLH2kP5ueQeCa5daN9966q,False,,
+Hv1LopV5HVoUVAS3vdekxAH9D2iLVq3XQFZNJj5ysFNb,False,,
+3dLZHGT9QD7Yo41zW1AHU6c1KAm3PKtwPd5kY7iG5V5D,False,,
+A7Nq83kiezLDz6hyNJBKb7cnFfyHsohDCWPdV4PC687V,False,,
+GRjqYABJmNKRvwcCJvBtMnvKrxhGGTpByngNer5S86mr,False,,
+9ZyCTorKCVNuox9TETDcBoS1f7vAbiagTPm1QBsmbTFe,False,,
+8jcM8VuGYNSpPy4KDTyenTLd4FLXXHarDukVBqkKPTDF,False,,
+82wLidYjzsV4EDTKFbyeLUmQeNoYmy93TxasHEakMxEQ,True,1220690,11111111111111111111111111111111
+7GLHnk8U1v13Ymc1ZQ8G7gggG1SJdkxtmDUU48JiGkGs,True,6811108,11111111111111111111111111111111
+CTRKunu2abiywpaM99yC64Ar3X8DWnAnjGARyfGbtour,True,332232410,11111111111111111111111111111111
+DZAhHmccSmCwLuAnTSHvYZ8i9kkHv36Nx9wtzuLDtVSQ,True,268022115,11111111111111111111111111111111
+5TLumwsegKFfqPDaL5tRWDqxBH1eohYLbjwVTbg9UP3H,True,3392803,11111111111111111111111111111111
+E4PkqsKfHS3yy8WxWhbFJw1PQdDX8Wst5nC7iYCLfrkN,True,653760,11111111111111111111111111111111
+FhazGsJw1wb5VxesF5GrRa9cQTiNAXw35u9dPtSSFAno,True,92840708,11111111111111111111111111111111
+D1wg8HyNZK33Q84KzgffJhy96Ja3WjcMC6NVGyyhJxC4,False,,
+2xyheirbZddKG6bUVqh3928kZ18K2G1qN25oVfwKvyN4,True,88359633,11111111111111111111111111111111
+5USoa52FTbLnFKa6u6KjJryYA46N2G5S91Z6cuzW9X5F,False,,
+8pL6R6Vci1p1u2Fq1BtZmXD5MCBJGZLhWskTofEPawbU,False,,
+4zZqeunqoeza9TLAPkZU45bjCPywJwsARinfSHF2uePY,False,,
+8ETosXM8AtRbHBVR6F39tmpRGM4yVk6ovSzSEkUayhXC,False,,
+4kPfBvCqzHUPeZYFPTsYm3E5SoWDAuReMZjJxtqE8aDt,False,,
+FUXj7Vwt4wXG22G3w55zTHW7SRSVrgpUp51JtKC2GLuY,True,158238544,11111111111111111111111111111111
+HwA4aGp6sWTNguan6YeWAEonyyjjhFbUg267wECuHnJD,False,,
+4pU6yeNYtVRrtYoaJcAmZAo6DXon8CpPPEWwHxwPoLep,False,,
+AymDEcswKkvqLnoqJi8VnfUNCFNwK4EHdGwEHmiWwZQv,True,21526218,11111111111111111111111111111111
+HWW6WUJqZ8r1GiNGR51ej5Z8GmATN5v5KrMVqZXmtcxp,False,,
+4kQfKoCL76mZAhS56topyi5NeCS7q5VfWexYSGi83iqk,True,7899877,11111111111111111111111111111111
+6xqzUmYt9LMHbmvic9Zx7jghbjiN5dgpuiP4fcdRVoh9,True,45422337,11111111111111111111111111111111
+H2mgDzyPRZEKuccMuaxwoc9ioQR79FjfGbKaH8SvDt3n,False,,
+ARnmvjzXEMhJyJb1cLkU87W32WWN9pgrYAAMV24SE5gk,False,,
+93T4Hv8hC3vTGPLFAbfN9GinChgjXHDHF7SmhtphKMZR,False,,
+BEQDAYaa7vtChp1eLYxJX7b4PHqXRHd3Gk6xzgcvjdy6,False,,
+8Gd6XhyX5vEJ66HnLB4EnkyfDMkwMcrkhJE4LJV78Fzo,False,,
+8Zxd33KssNeuFxmz5DJ6hXh6UVozSg5iogQoCMdduGuW,False,,
+CNzikxQSynTtLLigJDwDooETHbygiWHusvZT7ciRqZd7,False,,
+6nDmGkw4HAiFbCJB2J6T5n9RJmvr68Qwc5d3oHeXezAQ,False,,
+5mfcNdYAJKRU5tWRmXPF2uQ7qWK9o6uycSYPBfUpd5om,False,,
+5HWrZLQ5XUWKc2HXGiEp4G7vhCJU1nhhxTJAUMNLT5K2,False,,
+2knGnS9vJP3HR4uKqYpR6q6jMKs42jWHCGDQHSdyZ6K2,False,,
+3Bb6GVrwky1DDm4tbEeAPuSLVJV2XsttKeyUxsxgFx56,False,,
+5UJnmmJbSYAqATonFrvYT53tR2hz4xFwNy93TVys4JDG,False,,
+yiypA23BpV2AMVX3TwBrJeCBoF4VoaHEYPXUEBmYC89,False,,
+EAb1xmM9Tf7GDbav5tiCKSBezhkNVNArWvXKbLiBUHXM,False,,
+2b7FVFFxc2UEQA3h6gcEizbzegdKaNeMRoADDK9GtzdA,False,,
+DJKLCDDcCxJpSfxhxSvZqbCTo2ytxbQghkiSCbnD8q4Q,False,,
+2N3aeUfz2q5V2iTTNCsMeoY4xkDWHQotcAsZ7ZDAKAmC,False,,
+A1dGGFAYQ9iR61jfq1BagdjPHGZNpXhX6Yj2XSPniYzX,False,,
+25weA8oy9nZLVHbFMmbYmfkNRWT9ZwR3ddCRFyuunuHM,False,,
+ADMb7bM6jCoKEvEbHt5tKnaFuMimHNfdKw3bnrQPFE3p,False,,
+77aWtxu2Jo2UqEgRco3R3QxSuM48fqc9TeXkoeZ1TwpQ,False,,
+Ed9GWzckU5VWTdGE8ABuKwJPD3sqtiA5xiHzvFvmsnoa,False,,
+786v5C5hbVhMXBUYD1ApDf6MZUcAjFqNqCHWUYW7yNYx,False,,
+
+
+FILE out/merkle_uat.py: saved as i003_evidence/20261229T024406Z-merkle_uat.py, 3616 bytes, sha256 acd69f9a0fca73f3332cb6d512b38ffa0ff32445d362270c74b010d4d7327c84
+import json,sys,hashlib,itertools,collections
+t=json.load(open(sys.argv[1]))
+H=lambda b:hashlib.sha256(b).digest()
+root=t["root"]; leaves=t["leaves"]; proofs=t["proofs"]
+def fold(leafhex,proof,mode):
+    cur=bytes.fromhex(leafhex)
+    for s in proof:
+        sib=bytes.fromhex(s["hash"])
+        if mode=="raw": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(a+b)
+        elif mode=="hex": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(a.hex().encode()+b.hex().encode())
+        elif mode=="sorted": a,b=sorted([cur,sib]); cur=H(a+b)
+        elif mode=="raw01": a,b=(sib,cur) if s["left"] else (cur,sib); cur=H(b"\x01"+a+b)
+    return cur.hex()
+modes={}
+for m in ["raw","hex","sorted","raw01"]:
+    ok=sum(fold(l["leaf"],proofs.get(l["wallet"],[]),m)==root for l in leaves)
+    modes[m]=ok
+print("MODES ok/194:",modes)
+mode=max(modes,key=modes.get)
+# leaf derivation candidates
+l0=leaves[0]
+cands={"bid|w":f'{l0["birth_id"]}|{l0["wallet"]}',"bid:w":f'{l0["birth_id"]}:{l0["wallet"]}',"bidw":l0["birth_id"]+l0["wallet"],"w|bid":f'{l0["wallet"]}|{l0["birth_id"]}',"w:bid":f'{l0["wallet"]}:{l0["birth_id"]}',
+ "json":json.dumps({"birth_id":l0["birth_id"],"wallet":l0["wallet"]}),"jsonc":json.dumps({"birth_id":l0["birth_id"],"wallet":l0["wallet"]},separators=(",",":"),sort_keys=True)}
+hit=[k for k,v in cands.items() if hashlib.sha256(v.encode()).hexdigest()==l0["leaf"] or hashlib.sha256(b"\x00"+v.encode()).hexdigest()==l0["leaf"]]
+print("LEAF_DERIVATION_MATCH:",hit or "none of",len(cands),"candidates")
+# integrity stats
+wc=collections.Counter(l["wallet"] for l in leaves); bc=collections.Counter(l["birth_id"] for l in leaves); lc=collections.Counter(l["leaf"] for l in leaves)
+print("dup wallets",sum(v>1 for v in wc.values()),"dup birth_ids",sum(v>1 for v in bc.values()),"dup leaves",sum(v>1 for v in lc.values()))
+depths=collections.Counter(len(proofs[l["wallet"]]) for l in leaves); print("proof depths",dict(depths))
+print("proof keys not in leaves",len(set(proofs)-set(wc)))
+# tamper tests
+import random; random.seed(1)
+fails=collections.Counter()
+for l in leaves:
+    p=proofs[l["wallet"]]
+    bad=l["leaf"][:-1]+("0" if l["leaf"][-1]!="0" else "1")
+    fails["flip_leaf_accepted"]+= fold(bad,p,mode)==root
+    if p:
+        q=[dict(s) for s in p]; q[0]["left"]=not q[0]["left"]
+        fails["swap_side_accepted"]+= fold(l["leaf"],q,mode)==root
+        fails["truncated_proof_accepted"]+= fold(l["leaf"],p[:-1],mode)==root
+    other=leaves[(leaves.index(l)+1)%len(leaves)]
+    fails["foreign_proof_accepted"]+= fold(l["leaf"],proofs[other["wallet"]],mode)==root
+print("TAMPER (want all 0):",dict(fails))
+# second-preimage: is internal node accepted as leaf? (no domain separation)
+p=proofs[leaves[0]["wallet"]]
+cur=bytes.fromhex(leaves[0]["leaf"]); s=p[0]; sib=bytes.fromhex(s["hash"])
+a,b=(sib,cur) if s["left"] else (cur,sib); internal=H(a+b).hex()
+print("SECOND_PREIMAGE internal-node-as-leaf accepted:",fold(internal,p[1:],mode)==root)
+# lineage consistency
+nodes=t["tree"]["nodes"]; print("tree.nodes type",type(nodes).__name__,len(nodes))
+lin_bad=0;gen_mis=0
+for x in t["lineage"]:
+    if x["path"][0]!=x["birth_id"] or x["path"][-1]!=x["root"]: lin_bad+=1
+    if len(x["path"])-1!=x["gen"]: gen_mis+=1
+print("lineage endpoint mismatches",lin_bad,"gen!=pathlen-1",gen_mis, "of",len(t["lineage"]))
+print("gens counts sum",sum(t["gens"].values()) if all(isinstance(v,int) for v in t["gens"].values()) else {k:len(v) for k,v in t["gens"].items()},"nodes",t["nodes"],"leaves",len(leaves),"roots",t["roots"])
+import datetime; print("at",datetime.datetime.utcfromtimestamp(t["at"]).isoformat()+"Z")
+
+
+FILE out/uat2.py: saved as i003_evidence/20261229T024406Z-uat2.py, 962 bytes, sha256 289a9ff39881ae3d54529ae6c7a461ec44f2f58937dc5bb6ef08eb43d64bc0a0
+import json,sys,hashlib,collections
+t=json.load(open(sys.argv[1]))
+L=t["leaves"]
+ok=sum(hashlib.sha256(f'{l["birth_id"]}:{l["wallet"]}'.encode()).hexdigest()==l["leaf"] for l in L)
+print("leaf=sha256(bid:wallet) ok",ok,"/",len(L))
+nodes=t["tree"]["nodes"]; edges=t["tree"]["edges"]
+print("node0",json.dumps(nodes[0])[:300]); print("edge0",json.dumps(edges[0])[:200])
+print("gens values sample",{k:(v[:2] if isinstance(v,list) else v) for k,v in t["gens"].items()})
+pl=collections.Counter((x["gen"],len(x["path"])) for x in t["lineage"]); print("(gen,pathlen) counts",dict(pl))
+leafids={l["birth_id"] for l in L}
+ids=[n.get("birth_id",n.get("id")) if isinstance(n,dict) else n for n in nodes]
+print("nodes not in leaves",len(set(ids)-leafids),"leaves not in nodes",len(leafids-set(ids)))
+print("components(nodes-edges)",len(nodes)-len(edges),"declared roots",t["roots"],"gen0 count",t["gens"]["0"] if not isinstance(t["gens"]["0"],list) else len(t["gens"]["0"]))
+
+
+FILE out/uat3.py: saved as i003_evidence/20261229T024406Z-uat3.py, 1036 bytes, sha256 1799e300e95dd6332c8213a1985a20e72c8dc550b9b91eb2bafdc9ab6d1f60ab
+import json,sys,collections
+t=json.load(open(sys.argv[1]))
+N=t["tree"]["nodes"]; ids={n["id"] for n in N}
+nop=[n for n in N if not n.get("parent")]; dang=[n for n in N if n.get("parent") and n["parent"] not in ids]
+print("no-parent",len(nop),"dangling-parent",len(dang),"sum",len(nop)+len(dang),"declared roots",t["roots"])
+print("dangling by gen",dict(collections.Counter(n["gen"] for n in dang)),"no-parent by gen",dict(collections.Counter(n["gen"] for n in nop)))
+print("gen0 nodes with wallet",sum(1 for n in N if n["gen"]==0 and n.get("wallet")))
+print("stale",dict(collections.Counter(n.get("stale") for n in N)),"image null",sum(n.get("image") is None for n in N))
+ats=sorted(n["at"] for n in N); print("node at range",ats[0],ats[-1],"tree at",t["at"],"nodes after tree.at",sum(a>t["at"] for a in ats))
+w=collections.Counter(n.get("wallet") for n in N if n.get("wallet")); print("distinct wallets",len(w),"reused",sum(v>1 for v in w.values()))
+json.dump([l["wallet"] for l in t["leaves"]],open("/work/dl/i003/wallets.json","w"))
+

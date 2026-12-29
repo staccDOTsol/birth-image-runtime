@@ -1,0 +1,511 @@
+CAIRN PAID WORKER, PROOF FILE
+project proj_1196, job i001, worker arrow-holosol-arch-us1 on holosol-arch-us1
+written 20261226T104855Z by the worker program (version 2026-12-26.20), not by the model
+models: local-cli/claude-opus-5-5 x10
+cost: $0.0000 for 10 answers, 245 seconds
+websites reached: api.github.com x4, raw.githubusercontent.com x44
+sealed box: no logins, no keys, no private network. Nothing was deployed from here.
+
+REPORT
+**Source is live.** The pinned gist revision 43247b0c returned HTTP 200, has 43 files and 30 revisions, and was updated 2026-12-26T01:31:24Z [#1][#2]. It links tree.json at staccDOTsol/birth-image-runtime@d2f0841ef3a1458d67acc1a290e87a5e4b5a1856 [#2]. That commit is still the HEAD of `main`, dated 2026-12-17T03:25:22Z [#7].
+
+**Baseline reproduced offline.** tree.json is 283,846 B with sha256 `10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1`. It is byte-identical at the pin and at `main` [#3][#7]. I wrote a stdlib-only verifier, `/work/scripts/verify_tree.py`, following the hashing rules in merkle.mjs [#5][#6]. It needs no network or vendor. Results [#6][#7]:
+- Leaf recompute: 194/194.
+- Inclusion proofs: 194/194.
+- Root rebuilt from the leaf order matches `113f671c…d173`.
+- Wallets and birth_ids: 194 distinct each.
+- Negative controls (tampered leaf, flipped direction, another wallet's proof, truncated proof, fake wallet): 5/5 rejected.
+
+**Gaps found:**
+- tree.json has no `root_sig` or `signer` [#6], so its authority isn't checkable from that file alone.
+- live/merkle.json (sha256 `4d68b81e…5de2`) has the same root, 194 leaves, `anchored:true`, founder `AcHSTxazhNz6zvvFSswSfAaJ9Jhuih8YXB1ozTqUMABM`, and a `sig` [#7][#8]. I did not verify that signature or the on-chain anchor.
+- live/tree.json (sha256 `69588d4b…de65`) is an older, different-schema graph: 257 nodes, `at`=1793844471, no root/proofs. My verifier failed on it with KeyError 'root', and that failure is preserved [#7][#8].
+
+**External couplings** in the 36 .mjs/.js/.yml files at HEAD [#7][#8]:
+- Solana RPC: api.mainnet-beta.solana.com (anchor-root.mjs default plus 4 other files), solana-rpc.publicnode.com (6 files), eu.fluxrpc.com.
+- CORS proxies in check.js: api.codetabs.com, corsproxy.io, api.allorigins.win, thingproxy.freeboard.io.
+- Other hosts: agentgates-backend.vercel.app, aichat.fyi, a phala.network dstack host (t1.mjs), raw IP 207.148.20.113 (funding-graph.mjs), mainnet.base.org, solscan.io.
+
+The membership check in verify-member.mjs fetches `${endpoint}/identity` live [#5].
+
+**Files in /work/out/logs/:**
+- verify_pinned_d2f0841e.json
+- verify_main_tree_d2f0841e.json
+- verify_main_live_tree_d2f0841e.json: the failed run; the traceback went to stderr, so the file is likely empty.
+
+The verifier itself is at /work/scripts/verify_tree.py, not in /work/out.
+
+**Not done:** I made no Solana calls, so solana.box was not used. I wrote no SHA-256 manifest and published nothing.
+
+STILL TO DO:
+1. Copy verify_tree.py and the logs into a public repo or gist, add a sha256sum manifest, and pin the commit URL. Verifier command: `python3 -I verify_tree.py tree.json`.
+2. Verify live/merkle.json `sig` against the founder key (ed25519 over the root hex), and check the anchor transaction through solana.box.
+3. Either add `root_sig`/`signer` to tree.json or document live/merkle.json as the authority. Retire or relabel the stale live/tree.json.
+4. Switch anchor-root.mjs and the check scripts from public RPCs and CORS proxies to self-hosted endpoints, or log them as accepted couplings.
+5. In Cairn: mark the WIP spawned, open the initial intent, emit the receipt, and enroll reassess for 2026-12-26T14:38:47Z. None of these can be done from this box.
+
+COMMAND #1, exit code 0, 0.4 s
+mkdir -p /work/out /work/src && cd /work/src
+curl -s -o gist.json -w 'HTTP %{http_code}\n' https://api.github.com/gists/6bc859e24401e5973961f4e51ff5cbc6/43247b0cc166738481a02245e4c1250d9262ce0c
+jq -r '.files | to_entries[] | "\(.key)\t\(.value.size)\t\(.value.truncated)"' gist.json 2>/dev/null | head -40
+jq -r '.description, .updated_at, (.history|length)' gist.json 2>/dev/null
+--- output
+HTTP 200
+01_prose.md	43490	false
+01_prose_anthropic.md	6415	false
+01_prose_openai.md	17041	false
+02_implicit.md	3547	false
+archive-research-and-coverage-openai.md	6403	false
+arrow-model-inventory-openai.csv	42874	false
+birth-image-history-openai.md	7934	false
+birth-image-markdown-history-openai.csv	15863	false
+capability-axes-openai.csv	9215	false
+capability-cube-openai.md	40504	false
+capability-cube-openai.mmd	189	false
+capability-cube-openai.tex	345	false
+capability-pairs-openai.md	4502	false
+composition-evidence-openai.md	20446	false
+deepseek-runtime-evidence-openai.md	8466	false
+expanded-capabilities.md	19487	false
+expanded-capabilities.mmd	902	false
+expanded-capabilities.tex	2704	false
+hf-collections-openai.csv	45699	false
+hf-deep-evidence-openai.md	12905	false
+hf-inventory-openai.csv	41143	false
+historic-research-receipts-openai.md	11019	false
+historical-engineering-openai.md	7589	false
+holoio-release-evidence-openai.md	4462	false
+holosol-api-inventory-openai.csv	30622	false
+holosol-openai.md	21702	false
+hopes-fears.md	15438	false
+hopes-fears.tex	3193	false
+lecore-measured-evidence-openai.md	27029	false
+linked-account-repositories-openai.csv	998	false
+openai-findings.md	10006	false
+openai-findings.mmd	883	false
+openai-findings.tex	2807	false
+portable-integrity-receipts-openai.md	10397	false
+prior-portfolio-evidence-openai.md	15265	false
+production-portfolio-evidence-openai.md	14792	false
+public-gist-catalog-openai.csv	12159	false
+public-gist-file-provenance-openai.csv	24729	false
+public-repository-catalog-openai.csv	184113	false
+qwencoin-historical-evidence-openai.md	8573	false
+Public work against the 2026 DoW Cyber Strategy's hopes and fears: a 10x10 grid in LaTeX and Mermaid
+2026-12-26T01:31:24Z
+30
+
+COMMAND #2, exit code 0, 0.4 s
+cd /work/src
+jq -r '.files|length' gist.json
+jq -r '.files | keys[]' gist.json | sed -n '41,200p'
+mkdir -p files
+jq -r '.files | to_entries[] | select(.value.truncated==false) | .key' gist.json | while read -r f; do jq -r --arg f "$f" '.files[$f].content' gist.json > "files/$f"; done
+cd files
+echo "--- K-F5 / tree.json / external dep mentions"
+grep -l -i 'K-F5' * 2>/dev/null | head
+grep -n -i 'K-F5' * 2>/dev/null | cut -c1-300 | head -8
+grep -l 'tree.json' * 2>/dev/null | head
+grep -o -i 'https\?://[^ )"`]*tree\.json[^ )"`]*' * 2>/dev/null | sort -u | head
+--- output
+43
+transport-evidence-openai.md
+z-capability-cube-openai.csv
+z-capability-pairs-openai.csv
+--- K-F5 / tree.json / external dep mentions
+capability-cube-openai.md
+expanded-capabilities.md
+expanded-capabilities.md:https://github.com/staccDOTsol/birth-image-runtime/blob/d2f0841ef3a1458d67acc1a290e87a5e4b5a1856/tree.json
+
+COMMAND #3, exit code 0, 1.0 s
+cd /work/src/files
+grep -n 'K-F5' capability-cube-openai.md expanded-capabilities.md | cut -c1-400 | head -6
+cd /work/src && mkdir -p repo
+R=staccDOTsol/birth-image-runtime; C=d2f0841ef3a1458d67acc1a290e87a5e4b5a1856
+curl -s -o repo/meta.json -w 'repo HTTP %{http_code}\n' https://api.github.com/repos/$R
+jq -r '.default_branch, .pushed_at, .archived' repo/meta.json 2>/dev/null
+curl -s -o repo/tree.json -w 'tree.json@pin HTTP %{http_code} %{size_download}B\n' https://raw.githubusercontent.com/$R/$C/tree.json
+sha256sum repo/tree.json
+curl -s -o repo/gittree.json -w 'gittree HTTP %{http_code}\n' "https://api.github.com/repos/$R/git/trees/$C?recursive=1"
+jq -r '.tree|length, .truncated' repo/gittree.json 2>/dev/null
+jq -r '.tree[]|select(.type=="blob")|.path' repo/gittree.json 2>/dev/null | grep -v '^objects/' | head -30
+python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(type(d).__name__, list(d)[:12] if isinstance(d,dict) else len(d))' repo/tree.json
+--- output
+repo HTTP 200
+main
+2026-12-23T03:32:27Z
+false
+tree.json@pin HTTP 200 283846B
+10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1  repo/tree.json
+gittree HTTP 200
+3521
+.gitattributes
+.github/workflows/beacon.yml
+.github/workflows/pages.yml
+L.json
+L2.json
+L2l.txt
+L3.json
+Ll.txt
+README.md
+REVIEW.md
+a.json
+agents-money.mjs
+al.txt
+anchor-root.mjs
+app.tgz
+assets/lightweight-charts.js
+b.json
+b0.json
+b0b.txt
+b0log.txt
+b2.json
+b3.json
+b4.json
+b5.json
+b6.json
+bb.json
+bc.json
+bc2.json
+bc7.json
+bc8.json
+dict ['at', 'nodes', 'edges', 'roots', 'orphan_edges', 'gens', 'root', 'leaves', 'proofs', 'lineage', 'tree']
+
+COMMAND #4, exit code 0, 0.2 s
+cd /work/src/repo
+python3 -I -c '
+import json,sys
+d=json.load(open(sys.argv[1]))
+print("at",d["at"]); print("root",str(d["root"])[:200])
+for k in ["nodes","edges","roots","orphan_edges","gens","leaves","proofs","lineage","tree"]:
+  v=d[k]; print(k,type(v).__name__,len(v) if hasattr(v,"__len__") else v)
+L=d["leaves"]; P=d["proofs"]
+print("leaf0",json.dumps(L[0] if isinstance(L,list) else list(L.items())[0])[:300])
+p0=P[0] if isinstance(P,list) else list(P.items())[0]
+print("proof0",json.dumps(p0)[:400])
+print("tree0",json.dumps(d["tree"] if not isinstance(d["tree"],(list,dict)) else (d["tree"][0] if isinstance(d["tree"],list) else list(d["tree"].items())[:1]))[:300])
+' tree.json
+R=staccDOTsol/birth-image-runtime; C=d2f0841ef3a1458d67acc1a290e87a5e4b5a1856
+curl -s -o anchor-root.mjs https://raw.githubusercontent.com/$R/$C/anchor-root.mjs
+wc -c anchor-root.mjs; grep -n -i -E 'sha|hash|merkle|leaf|proof|concat|sort|rpc|http' anchor-root.mjs | cut -c1-200 | head -30
+jq -r '.tree[]|select(.type=="blob")|.path' gittree.json | grep -i -E 'verif|merkle|tree|manifest|sha256|proof' | grep -v '^objects/' | head
+--- output
+at 1795481836
+root 113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173
+nodes int 231
+edges int 104
+roots int 127
+orphan_edges int 0
+gens dict 4
+leaves list 194
+proofs dict 194
+lineage list 194
+tree dict 2
+leaf0 {"birth_id": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "wallet": "J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", "leaf": "9898544ea3e602c3ea1eb8ee150e4199005a99841acccd2899eda238ea8c516c"}
+proof0 ["J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", [{"hash": "a347ff523f99018ea8a7218d1ccf08815576812b92a331d61fe813a84b500950", "left": false}, {"hash": "a69d4d7c39000a111fc3811f4f7de621ed28890937ed7ae86eb1cb8a20b5208a", "left": false}, {"hash": "4eb45576916ebfab444c961824960ce256df02f4c130135db81844d7112385ab", "left": false}, {"hash": "2a146adbd731b8d9761e7895fdda72ce4ee0c95abd588b971db1bb4b09a05
+tree0 [["nodes", [{"id": "b2fb0227-e809-49dc-9023-5b71a6aa9b50", "parent": "fcd367d5-4bfc-43d7-b036-bd2d8d59d95a", "gen": 13, "wallet": "J8NZmCZA7g8JAnfjmF5YaUSz6wnMiNVGcBYsjDUmgx8z", "image": null, "at": 1794917440, "stale": true, "kids": 0, "launches": 2, "fees": 0}, {"id": "e7fadcc1-346f-406c-aecb-c7e0
+1483 anchor-root.mjs
+7:const RPC = process.env.RPC_URL || 'https://api.mainnet-beta.solana.com';
+12:const conn = new Connection(RPC, 'confirmed');
+build-tree.mjs
+d_tree.json
+dl_tree.json
+live/merkle.json
+live/tree.json
+merkle.mjs
+ptree.json
+tree-build.mjs
+tree.json
+verify-member.mjs
+
+COMMAND #5, exit code 0, 0.4 s
+R=staccDOTsol/birth-image-runtime; C=d2f0841ef3a1458d67acc1a290e87a5e4b5a1856
+mkdir -p /work/src/code && cd /work/src/code
+for f in merkle.mjs verify-member.mjs build-tree.mjs; do curl -s -o "$f" -w "$f HTTP %{http_code} %{size_download}B\n" https://raw.githubusercontent.com/$R/$C/$f; done
+echo "--- merkle.mjs"; grep -n -v '^\s*$' merkle.mjs | cut -c1-180 | head -45
+echo "--- verify-member.mjs"; grep -n -i -E 'sha|hash|leaf|left|root|concat|import|fetch|http|rpc' verify-member.mjs | cut -c1-180 | head -20
+echo "--- build-tree leaf"; grep -n -i -E 'leaf|sha256|createHash' build-tree.mjs | cut -c1-180 | head -10
+--- output
+merkle.mjs HTTP 200 4216B
+verify-member.mjs HTTP 200 6114B
+build-tree.mjs HTTP 200 1323B
+--- merkle.mjs
+1:// Membership proofs for the birth tree.
+2://
+3:// A leaf is a birth: sha256("<birth_id>:<solana_pubkey>").
+4:// The root is signed by the founder (ed25519 over the root hex).
+5:// An agent proves membership by presenting { root, proof, leaf } and then signs a
+6:// challenge nonce with the same key the leaf commits to. Verify = root signature
+7:// valid, proof folds to root, challenge signature valid for the leaf's wallet.
+8:import crypto from 'node:crypto';
+9:import fs from 'node:fs';
+10:import nacl from 'tweetnacl';
+12:const H = (b) => crypto.createHash('sha256').update(b).digest();
+13:export const leafOf = (birthId, wallet) => H(Buffer.from(`${birthId}:${wallet}`));
+15:export function buildTree(leaves) {
+16:  const rows = [leaves.slice()];
+17:  let cur = leaves.slice();
+18:  while (cur.length > 1) {
+19:    const next = [];
+20:    for (let i = 0; i < cur.length; i += 2) {
+21:      const l = cur[i];
+22:      const r = cur[i + 1] || cur[i]; // odd node is promoted
+23:      next.push(H(Buffer.concat([l, r])));
+24:    }
+25:    rows.push(next);
+26:    cur = next;
+27:  }
+28:  return { root: cur[0] || Buffer.alloc(32), rows };
+29:}
+31:export function proofFor({ rows }, index) {
+32:  const proof = [];
+33:  let i = index;
+34:  for (let level = 0; level < rows.length - 1; level++) {
+35:    const row = rows[level];
+36:    const sib = i % 2 === 0 ? (i + 1 < row.length ? row[i + 1] : row[i]) : row[i - 1];
+37:    proof.push({ hash: sib.toString('hex'), left: i % 2 === 1 });
+38:    i = Math.floor(i / 2);
+39:  }
+40:  return proof;
+41:}
+43:export function verifyProof(leafHex, proof, rootHex) {
+44:  let acc = Buffer.from(leafHex, 'hex');
+45:  for (const step of proof) {
+46:    const sib = Buffer.from(step.hash, 'hex');
+47:    acc = step.left ? H(Buffer.concat([sib, acc])) : H(Buffer.concat([acc, sib]));
+48:  }
+49:  return acc.toString('hex') === rootHex;
+--- verify-member.mjs
+3://   2. inclusion:  its leaf folds to the root
+4://   3. authority:  the root is signed by the founder
+5://   4. binding:    the signing key is the key the leaf commits to
+8:import fs from 'node:fs';
+14:import crypto from 'node:crypto';
+15:import nacl from 'tweetnacl';
+16:import { leafOf, verifyProof, verifyRoot, bs58decode } from './merkle.mjs';
+25:const proof = await (await fetch(`${endpoint}/identity/proof?nonce=${nonce}`, { signal: AbortSignal.timeout(15000) })).json();
+26:const ident = await (await fetch(`${endpoint}/identity`, { signal: AbortSignal.timeout(15000) })).json();
+33:// 3. authority of the root
+34:results.root_signed = verifyRoot(tree.root, tree.root_sig, tree.signer);
+37:const leaf = tree.leaves.find((l) => l.wallet === wallet);
+38:results.in_tree = !!leaf;
+39:results.birth_matches = !!leaf && leaf.birth_id === birthId;
+40:const leafHex = leaf ? leafOf(leaf.birth_id, leaf.wallet).toString('hex') : null;
+41:results.inclusion = leaf ? verifyProof(leafHex, tree.proofs[wallet], tree.root) : false;
+43:// 1 + 4. possession, and the key must be the one the leaf commits to
+45:const challenge = `agent-birth-proof-v1\nnonce:${nonce}\nreceipt:${proof?.receipt_sha256}`;
+64:    const ancHex = leafOf(anc.birth_id, anc.wallet).toString('hex');
+65:    ancestorOk = verifyProof(ancHex, tree.proofs[anc.wallet], tree.root);
+--- build-tree leaf
+
+COMMAND #6, exit code 0, 0.1 s
+mkdir -p /work/scripts /work/out/logs
+cat > /work/scripts/verify_tree.py <<'EOF'
+#!/usr/bin/env python3
+# Offline verifier for birth-image-runtime tree.json (stdlib only, no network).
+# Rules (from merkle.mjs@d2f0841e): leaf=sha256("<birth_id>:<wallet>"),
+# node=sha256(L||R), odd node paired with itself, proof step left=True => sibling on left.
+import hashlib, json, sys, datetime
+H=lambda b: hashlib.sha256(b).digest()
+def fold(leaf_hex, proof):
+    cur=bytes.fromhex(leaf_hex)
+    for s in proof:
+        sib=bytes.fromhex(s["hash"])
+        cur=H(sib+cur) if s["left"] else H(cur+sib)
+    return cur.hex()
+def rebuild(leaves_hex):
+    cur=[bytes.fromhex(x) for x in leaves_hex]
+    while len(cur)>1:
+        cur=[H(cur[i]+(cur[i+1] if i+1<len(cur) else cur[i])) for i in range(0,len(cur),2)]
+    return cur[0].hex() if cur else "00"*32
+def main(path):
+    d=json.load(open(path,"rb"))
+    ts=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    root=d["root"]; L=d["leaves"]; P=d["proofs"]
+    r={"ts":ts,"file":path,"file_sha256":hashlib.sha256(open(path,"rb").read()).hexdigest(),
+       "root":root,"leaves":len(L),"proofs":len(P),
+       "has_root_sig":"root_sig" in d,"has_signer":"signer" in d}
+    leaf_ok=incl_ok=0; fails=[]
+    for l in L:
+        lh=H(f'{l["birth_id"]}:{l["wallet"]}'.encode()).hex()
+        a=(lh==l["leaf"]); leaf_ok+=a
+        pr=P.get(l["wallet"])
+        b=pr is not None and fold(l["leaf"],pr)==root; incl_ok+=b
+        if not(a and b): fails.append({"wallet":l["wallet"],"leaf_recompute":a,"inclusion":b})
+    r["leaf_recompute_ok"]=f"{leaf_ok}/{len(L)}"
+    r["inclusion_ok"]=f"{incl_ok}/{len(L)}"
+    rb=rebuild([l["leaf"] for l in L]); r["root_rebuilt_from_leaf_order"]=rb; r["root_rebuild_match"]=(rb==root)
+    wallets=[l["wallet"] for l in L]; ids=[l["birth_id"] for l in L]
+    r["distinct_wallets"]=len(set(wallets)); r["distinct_birth_ids"]=len(set(ids))
+    # negative controls: each must FAIL to verify
+    neg={}
+    w0=L[0]["wallet"]; p0=P[w0]
+    flip=L[0]["leaf"][:-1]+("0" if L[0]["leaf"][-1]!="0" else "1")
+    neg["tampered_leaf"]=fold(flip,p0)==root
+    bad=[dict(s) for s in p0]; bad[0]["left"]=not bad[0]["left"]
+    neg["flipped_direction"]=fold(L[0]["leaf"],bad)==root
+    neg["wrong_proof_other_wallet"]=fold(L[0]["leaf"],P[L[1]["wallet"]])==root
+    neg["truncated_proof"]=fold(L[0]["leaf"],p0[:-1])==root
+    neg["fake_wallet_leaf"]=fold(H(f'{L[0]["birth_id"]}:11111111111111111111111111111111'.encode()).hex(),p0)==root
+    r["negative_controls_accepted"]=neg
+    r["negative_controls_rejected"]=f"{sum(not v for v in neg.values())}/{len(neg)}"
+    r["failures"]=fails
+    print(json.dumps(r,indent=1))
+    return 0 if (incl_ok==len(L) and leaf_ok==len(L) and not any(neg.values())) else 1
+if __name__=="__main__": sys.exit(main(sys.argv[1]))
+EOF
+python3 -I -m py_compile /work/scripts/verify_tree.py && echo compiled
+cd /work
+python3 -I /work/scripts/verify_tree.py /work/src/repo/tree.json > /work/out/logs/verify_pinned_d2f0841e.json; echo "exit $?"
+jq -c 'del(.failures)' /work/out/logs/verify_pinned_d2f0841e.json
+jq '.failures|length' /work/out/logs/verify_pinned_d2f0841e.json
+--- output
+compiled
+exit 0
+{"ts":"2026-12-26T10:47:10.130469+00:00","file":"/work/src/repo/tree.json","file_sha256":"10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1","root":"113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173","leaves":194,"proofs":194,"has_root_sig":false,"has_signer":false,"leaf_recompute_ok":"194/194","inclusion_ok":"194/194","root_rebuilt_from_leaf_order":"113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173","root_rebuild_match":true,"distinct_wallets":194,"distinct_birth_ids":194,"negative_controls_accepted":{"tampered_leaf":false,"flipped_direction":false,"wrong_proof_other_wallet":false,"truncated_proof":false,"fake_wallet_leaf":false},"negative_controls_rejected":"5/5"}
+0
+
+COMMAND #7, exit code 0, 4.8 s
+cd /work/src/repo
+R=staccDOTsol/birth-image-runtime
+mkdir -p /work/src/main && cd /work/src/main
+curl -s -o head.json https://api.github.com/repos/$R/commits/main; jq -r '.sha, .commit.committer.date' head.json
+H=$(jq -r .sha head.json)
+for f in tree.json live/tree.json live/merkle.json; do o=$(echo $f|tr / _); curl -s -o "$o" -w "$f@main HTTP %{http_code} %{size_download}B\n" https://raw.githubusercontent.com/$R/$H/$f; done
+sha256sum tree.json live_tree.json live_merkle.json
+for f in tree.json live_tree.json; do echo "== $f"; python3 -I /work/scripts/verify_tree.py /work/src/main/$f > /work/out/logs/verify_main_${f%.json}_${H:0:8}.json; echo "exit $?"; jq -c '{root,leaves,inclusion_ok,leaf_recompute_ok,root_rebuild_match,negative_controls_rejected,has_root_sig,distinct_wallets}' /work/out/logs/verify_main_${f%.json}_${H:0:8}.json 2>&1 | head -3; done
+jq -c 'if type=="object" then (keys) else type end' live_merkle.json 2>&1 | head -2
+echo "--- external couplings at main"
+mkdir -p code && cd code
+jq -r '.tree[]|select(.type=="blob")|.path' /work/src/repo/gittree.json | grep -E '\.(mjs|js|yml)$' | grep -v -E '^(objects|assets)/' > list.txt; wc -l < list.txt
+while read -r p; do curl -s "https://raw.githubusercontent.com/$R/$H/$p" -o "$(echo $p|tr / _)"; done < list.txt
+grep -o -h -E "https?://[a-zA-Z0-9.-]+" * 2>/dev/null | sort | uniq -c | sort -rn | head -25
+--- output
+d2f0841ef3a1458d67acc1a290e87a5e4b5a1856
+2026-12-17T03:25:22Z
+tree.json@main HTTP 200 283846B
+live/tree.json@main HTTP 200 62384B
+live/merkle.json@main HTTP 200 293B
+10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1  tree.json
+69588d4bddae1b6582831f44b149ad85f95ab2cb51ce55304fe509f28cbd8c65  live_tree.json
+4d68b81e17a4eeb53ae02f2926fa58396836bd72fba57f0bb95f043703f65de2  live_merkle.json
+== tree.json
+exit 0
+{"root":"113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173","leaves":194,"inclusion_ok":"194/194","leaf_recompute_ok":"194/194","root_rebuild_match":true,"negative_controls_rejected":"5/5","has_root_sig":false,"distinct_wallets":194}
+== live_tree.json
+Traceback (most recent call last):
+  File "/work/scripts/verify_tree.py", line 52, in <module>
+    if __name__=="__main__": sys.exit(main(sys.argv[1]))
+                                      ^^^^^^^^^^^^^^^^^
+  File "/work/scripts/verify_tree.py", line 21, in main
+    root=d["root"]; L=d["leaves"]; P=d["proofs"]
+         ~^^^^^^^^
+KeyError: 'root'
+exit 1
+["anchored","at","founder","leaves","root","sig"]
+--- external couplings at main
+36
+     10 https://api.github.com
+      6 https://solana-rpc.publicnode.com
+      5 https://raw.githubusercontent.com
+      5 https://api.mainnet-beta.solana.com
+      3 https://solscan.io
+      3 https://api.codetabs.com
+      2 https://staccdotsol.github.io
+      2 https://mainnet.base.org
+      2 https://agentgates-backend.vercel.app
+      1 https://thingproxy.freeboard.io
+      1 https://eu.fluxrpc.com
+      1 https://corsproxy.io
+      1 https://api.allorigins.win
+      1 https://aichat.fyi
+      1 https://124a96c8d938d21c53436a83541f1264f4986f24-8787.dstack-pha-prod9.phala.network
+      1 http://207.148.20.113
+
+COMMAND #8, exit code 0, 0.1 s
+cd /work/src/main
+echo "--- live_merkle.json"; jq -c '{at,founder,anchored,root,sig:(.sig|tostring|.[0:24]),leaves:(.leaves|if type=="array" then length else . end)}' live_merkle.json
+echo "--- live_tree.json"; jq -c 'if type=="object" then (to_entries|map({k:.key,t:(.value|type),n:(.value|if type=="array" or type=="object" then length else . end)})) else type end' live_tree.json | cut -c1-600
+jq -c '(.nodes // .leaves // .)|if type=="array" then .[0] else . end' live_tree.json 2>/dev/null | cut -c1-300
+echo "--- host -> files"
+cd code
+for h in api.mainnet-beta.solana.com solana-rpc.publicnode.com api.codetabs.com corsproxy.io api.allorigins.win thingproxy.freeboard.io eu.fluxrpc.com agentgates-backend.vercel.app aichat.fyi dstack-pha-prod9.phala.network 207.148.20.113 mainnet.base.org staccdotsol.github.io solscan.io; do printf '%s: ' "$h"; grep -l -F "$h" * 2>/dev/null | tr '\n' ' '; echo; done | cut -c1-200
+--- output
+--- live_merkle.json
+{"at":1795481927,"founder":"AcHSTxazhNz6zvvFSswSfAaJ9Jhuih8YXB1ozTqUMABM","anchored":true,"root":"113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173","sig":"H9Uezr0wu8ud4TuEHOGTMree","leaves":194}
+--- live_tree.json
+[{"k":"at","t":"number","n":1793844471},{"k":"nodes","t":"number","n":257},{"k":"edges","t":"number","n":88},{"k":"roots","t":"number","n":169},{"k":"orphan_edges","t":"number","n":0},{"k":"gens","t":"object","n":4},{"k":"tree","t":"object","n":2}]
+257
+--- host -> files
+api.mainnet-beta.solana.com: anchor-root.mjs check.js crawl.mjs dist_check.js live_check.js 
+solana-rpc.publicnode.com: check.js comms-build.mjs decode-mv.mjs dist_check.js funding-graph.mjs live_check.js 
+api.codetabs.com: check.js dist_check.js live_check.js 
+corsproxy.io: check.js 
+api.allorigins.win: check.js 
+thingproxy.freeboard.io: check.js 
+eu.fluxrpc.com: agents-money.mjs 
+agentgates-backend.vercel.app: crawl.mjs 
+aichat.fyi: qwencoin-midthought.mjs 
+dstack-pha-prod9.phala.network: t1.mjs 
+207.148.20.113: funding-graph.mjs 
+mainnet.base.org: agents-money.mjs 
+staccdotsol.github.io: qwencoin-midthought.mjs 
+solscan.io: check.js dist_check.js live_check.js
+
+FILE out/logs/verify_main_live_tree_d2f0841e.json: 0 bytes, not kept
+
+FILE out/logs/verify_main_tree_d2f0841e.json: saved as i001_evidence/20261226T104855Z-logs_verify_main_tree_d2f0841e.json, 808 bytes, sha256 dd5ad58ccbfe5297c0659cedb0628bd130ba9a5e14dee3c97673e5b055752417
+{
+ "ts": "2026-12-26T10:47:30.040814+00:00",
+ "file": "/work/src/main/tree.json",
+ "file_sha256": "10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1",
+ "root": "113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173",
+ "leaves": 194,
+ "proofs": 194,
+ "has_root_sig": false,
+ "has_signer": false,
+ "leaf_recompute_ok": "194/194",
+ "inclusion_ok": "194/194",
+ "root_rebuilt_from_leaf_order": "113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173",
+ "root_rebuild_match": true,
+ "distinct_wallets": 194,
+ "distinct_birth_ids": 194,
+ "negative_controls_accepted": {
+  "tampered_leaf": false,
+  "flipped_direction": false,
+  "wrong_proof_other_wallet": false,
+  "truncated_proof": false,
+  "fake_wallet_leaf": false
+ },
+ "negative_controls_rejected": "5/5",
+ "failures": []
+}
+
+
+FILE out/logs/verify_pinned_d2f0841e.json: saved as i001_evidence/20261226T104855Z-logs_verify_pinned_d2f0841e.json, 808 bytes, sha256 2e1fd95529074588594d9bb31a99eeacad45d069f499cc4d327d3b5835d9e31d
+{
+ "ts": "2026-12-26T10:47:10.130469+00:00",
+ "file": "/work/src/repo/tree.json",
+ "file_sha256": "10df759367f7c40294362fe5dbb17f9fd2595107bddd6ce5f62ae45e63063da1",
+ "root": "113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173",
+ "leaves": 194,
+ "proofs": 194,
+ "has_root_sig": false,
+ "has_signer": false,
+ "leaf_recompute_ok": "194/194",
+ "inclusion_ok": "194/194",
+ "root_rebuilt_from_leaf_order": "113f671caa4044836b41fe9e075d100f15e6306f893f43d52ab4f4df8b3fd173",
+ "root_rebuild_match": true,
+ "distinct_wallets": 194,
+ "distinct_birth_ids": 194,
+ "negative_controls_accepted": {
+  "tampered_leaf": false,
+  "flipped_direction": false,
+  "wrong_proof_other_wallet": false,
+  "truncated_proof": false,
+  "fake_wallet_leaf": false
+ },
+ "negative_controls_rejected": "5/5",
+ "failures": []
+}
+
